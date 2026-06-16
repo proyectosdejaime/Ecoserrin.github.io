@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoSerrín — Del Residuo a la Innovación</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde-bosque: #1a3d1f;
+    --verde-hoja: #2d6a2f;
+    --verde-claro: #4a9e4d;
+    --verde-lima: #8bc34a;
+    --verde-mint: #c8e6c9;
+    --crema: #f5f0e8;
+    --blanco: #fafef8;
+    --gris-claro: #f5f5f5;
+    --gris-medio: #e0e0e0;
+    --texto: #111111;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: #fff; color: var(--texto); overflow-x: hidden; }
+
+  /* ── 2. NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    background: #fff;
+    border-bottom: 1px solid var(--gris-medio);
+    display: flex; align-items: center;
+    padding: 0 4%; height: 62px; gap: 2rem;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 0.55rem; text-decoration: none; flex-shrink: 0; }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--verde-lima), var(--verde-hoja));
+    border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .nav-logo-text { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.2rem; color: var(--verde-bosque); letter-spacing: -0.02em; }
+  .nav-logo-text span { color: var(--verde-lima); }
+  .nav-links { list-style: none; display: flex; gap: 0; flex: 1; }
+  .nav-links a { display: block; padding: 0 1.1rem; line-height: 62px; font-size: 0.83rem; font-weight: 500; color: var(--texto); text-decoration: none; transition: color 0.2s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--verde-hoja); }
+  .nav-icons { display: flex; align-items: center; gap: 0.3rem; flex-shrink: 0; }
+  .nav-hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; border-radius:6px; }
+  .nav-hamburger span { display:block; width:22px; height:2px; background:var(--texto); border-radius:2px; transition:all 0.3s; }
+  .nav-hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .nav-hamburger.open span:nth-child(2) { opacity:0; }
+  .nav-hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+  .nav-link.active { color:var(--verde-hoja) !important; font-weight:600 !important; }
+  #main-nav.scrolled { box-shadow:0 2px 20px rgba(0,0,0,0.1); }
+  .announcement-bar { position:relative; }
+  .nav-icon-btn:hover { background: var(--gris-claro); }
+  .nav-search { display: flex; align-items: center; background: var(--gris-claro); border-radius: 50px; padding: 0.4rem 1rem 0.4rem 0.7rem; gap: 0.4rem; margin-right: 0.5rem; }
+  .nav-search input { border: none; background: transparent; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: var(--texto); outline: none; width: 130px; }
+  .nav-search input::placeholder { color: #888; }
+  .nav-search span { font-size: 1rem; color: #666; cursor: default; }
+
+  /* ── 4. HERO ── */
+  #hero {
+    position: relative; width: 100%; min-height: 540px; overflow: hidden;
+    display: flex; align-items: flex-end;
+    background:
+      radial-gradient(ellipse 70% 80% at 65% 40%, rgba(45,106,47,0.5) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 60% at 20% 70%, rgba(74,158,77,0.35) 0%, transparent 55%),
+      linear-gradient(150deg, #0d2410 0%, #1a3d1f 35%, #2d5a1b 65%, #1a3d1f 100%);
+  }
+  #hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, rgba(139,195,74,0.04) 0px, rgba(139,195,74,0.04) 1px, transparent 1px, transparent 18px),
+                repeating-linear-gradient(-45deg, rgba(139,195,74,0.04) 0px, rgba(139,195,74,0.04) 1px, transparent 1px, transparent 18px);
+    pointer-events: none;
+  }
+  .hero-product-visual {
+    position: absolute; right: 7%; top: 50%; transform: translateY(-50%);
+    width: 360px; height: 360px; display: flex; align-items: center; justify-content: center;
+    animation: floatHero 5s ease-in-out infinite;
+  }
+  .hero-product-visual .big-icon { font-size: 13rem; filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5)) drop-shadow(0 0 40px rgba(139,195,74,0.3)); opacity: 0.9; }
+  @keyframes floatHero { 0%,100% { transform: translateY(-50%); } 50% { transform: translateY(calc(-50% - 18px)); } }
+  .hero-content { position: relative; z-index: 2; padding: 4rem 5% 4.5rem; max-width: 600px; animation: fadeInUp 0.7s ease both; }
+  .hero-eyebrow { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--verde-lima); margin-bottom: 0.6rem; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.6rem, 5vw, 4rem); font-weight: 900; color: #fff; line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+  .hero-title .highlight { color: var(--verde-lima); }
+  .hero-subtitle { font-size: 0.95rem; color: rgb(255, 255, 255); font-weight: 400; margin-bottom: 0.4rem; }
+  .hero-desc { font-size: 0.85rem; color: rgb(255, 255, 255); font-weight: 300; margin-bottom: 1.8rem; line-height: 1.6; max-width: 450px; }
+  .btn-cta { display: inline-block; background: var(--blanco); color: var(--verde-bosque); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 0.9rem; padding: 0.85rem 2rem; border-radius: 50px; text-decoration: none; transition: all 0.25s; box-shadow: 0 4px 20px rgba(0,0,0,0.25); }
+  .btn-cta:hover { background: var(--verde-lima); color: var(--verde-bosque); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(139,195,74,0.45); }
+  .hero-dots { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.5rem; }
+  .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); cursor: pointer; transition: all 0.2s; }
+  .hero-dot.active { background: #fff; width: 24px; border-radius: 4px; }
+
+  /* ── STATS en hero ── */
+  .hero-stats { display: flex; gap: 2rem; margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .hero-stat .num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: var(--verde-lima); line-height: 1; }
+  .hero-stat .lbl { font-size: 0.72rem; color: rgba(200,230,201,0.6); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 0.2rem; }
+
+  /* ── SECCIÓN: NOVEDADES (COLORES DISTINTOS) ── */
+  #novedades { padding: 4rem 4% 1rem; background: #fcfc8fbb; }
+  .novelty-container {
+    max-width: 1100px; margin: 0 auto;
+    background: linear-gradient(135deg, #eef7f0 0%, #f9f5e8 100%);
+    border-radius: 20px; padding: 2.5rem;
+    border: 1px solid rgba(74,158,77,0.15);
+    display: flex; align-items: center; gap: 2rem; justify-content: space-between;
+  }
+  .novelty-info { max-width: 600px; }
+  .novelty-badge { display: inline-block; background: #e5a93b; color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25rem 0.8rem; border-radius: 4px; margin-bottom: 0.8rem; }
+  .novelty-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900; color: #2a4d30; margin-bottom: 0.5rem; }
+  .novelty-desc { font-size: 0.88rem; color: #556b58; line-height: 1.6; font-weight: 400; }
+  .novelty-visual { font-size: 4.5rem; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.08)); }
+
+  /* ── 6. PRODUCTOS / LO MÁS BUSCADO (CENTRADOS) ── */
+  #categorias { padding: 3.5rem 4%; background: #3f8b008e; text-align: center; }
+  .section-heading { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--texto); letter-spacing: -0.02em; margin-bottom: 2rem; }
+  .products-grid { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 2rem; 
+    max-width: 1000px; 
+    margin: 0 auto;
+  }
+  .product-card { 
+    background: var(--gris-claro); 
+    border-radius: 12px; 
+    overflow: hidden; 
+    cursor: pointer; 
+    transition: transform 0.25s, box-shadow 0.25s; 
+    text-decoration: none; 
+    color: var(--texto); 
+    display: block; 
+    width: 400px;
+    text-align: left;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 35px rgba(26,61,31,0.13); }
+  .product-card-img { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; overflow: hidden; }
+  .product-card:nth-child(1) .product-card-img { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+  .product-card:nth-child(2) .product-card-img { background: linear-gradient(135deg, #fff8e1, #ffecb3); }
+  .product-card-label { padding: 0.8rem 1rem 0.4rem; font-weight: 600; font-size: 0.95rem; color: var(--texto); }
+  .product-card-sub { padding: 0 1rem 1rem; font-size: 0.8rem; color: #666; font-weight: 300; line-height: 1.4; }
+
+  /* ── SECCIÓN PROCESO ── */
+  #proceso { padding: 4rem 4%; background: #c8ff0036; }
+  .section-tag { display: inline-block; background: var(--verde-mint); color: var(--verde-bosque); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 50px; margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; color: var(--verde-bosque); letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 0.6rem; }
+  .section-desc { color: #5a7a5c; font-size: 0.95rem; font-weight: 300; max-width: 540px; line-height: 1.7; margin-bottom: 2.5rem; margin-left: auto; margin-right: auto; }
+  .proceso-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; max-width: 1200px; margin: 0 auto; }
+  .proceso-card { background: #fff; border-radius: 16px; padding: 1.8rem 1.5rem; border: 1px solid rgba(0, 0, 0, 0.466); box-shadow: 0 4px 15px rgba(4, 10, 5, 0.534); transition: transform 0.25s; position: relative; }
+  .proceso-card:hover { transform: translateY(-4px); }
+  .proceso-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: rgba(45, 106, 47, 0.5); position: absolute; top: 1rem; right: 1.2rem; line-height: 1; }
+  .proceso-icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+  .proceso-title { font-weight: 700; font-size: 0.95rem; color: var(--verde-bosque); margin-bottom: 0.5rem; }
+  .proceso-text { font-size: 0.83rem; color: #151d16; line-height: 1.6; font-weight: 300; }
+
+  /* ── CARACTERÍSTICAS FÍSICAS ── */
+  #caracteristicas { padding: 4rem 4%; background: #3f8b008e; }
+  .caract-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 1000px; margin: 0 auto; align-items: center; }
+  .caract-visual { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 20px; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; font-size: 6rem; box-shadow: 0 12px 40px rgba(26,61,31,0.1); }
+  .caract-dims { display: flex; gap: 1.5rem; margin: 1.2rem 0; }
+  .caract-dim { text-align: center; }
+  .caract-dim .val { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--verde-hoja); line-height: 1; }
+  .caract-dim .key { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #2c2c2c; margin-top: 0.2rem; }
+  .caract-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .caract-list li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: 0.88rem; color: #2b2a2a; line-height: 1.5; }
+  .caract-list li::before { content: '✓'; color: var(--verde-claro); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* ── 7. MEMBRESÍA ── */
+  #membresia { margin: 0 4% 3rem; background: var(--verde-bosque); border-radius: 16px; padding: 2.5rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; overflow: hidden; position: relative; }
+  #membresia::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 80% 50%, rgba(139,195,74,0.15) 0%, transparent 60%); pointer-events: none; }
+  .membresia-left { position: relative; z-index: 1; max-width: 520px; }
+  .membresia-title { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 900; color: #fff; letter-spacing: -0.02em; margin-bottom: 0.5rem; line-height: 1.1; }
+  .membresia-title span { color: var(--verde-lima); }
+  .membresia-desc { font-size: 0.88rem; color: rgba(200,230,201,0.75); line-height: 1.6; margin-bottom: 1.2rem; font-weight: 300; }
+  .membresia-link { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--verde-lima); font-weight: 600; font-size: 0.88rem; text-decoration: none; transition: gap 0.2s; }
+  .membresia-link:hover { gap: 0.6rem; }
+  .membresia-visual { position: relative; z-index: 1; font-size: 7rem; flex-shrink: 0; filter: drop-shadow(0 8px 30px rgba(139,195,74,0.3)); animation: float1 6s ease-in-out infinite; }
+  @keyframes float1 { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  /* ── CONTACTO ── */
+  #contacto {
+    background: #c8ff0036;
+    position: relative;
+    padding: 4rem 4%;
+  }
+  .contact-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .contact-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--blanco);
+    border-radius: 28px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(26,61,31,0.1);
+    border: 1px solid rgba(45,106,47,0.08);
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .field.full { grid-column: 1 / -1; }
+  label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--verde-bosque);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  input, textarea, select {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--verde-bosque);
+    background: #f4f8f4;
+    border: 1.5px solid rgba(45,106,47,0.15);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: all 0.25s;
+    width: 100%;
+    resize: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--verde-claro);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(74,158,77,0.12);
+  }
+  input::placeholder, textarea::placeholder { color: #a0b8a2; }
+  textarea { height: 120px; }
+
+  .btn-submit {
+    width: 100%;
+    margin-top: 1.2rem;
+    background: linear-gradient(135deg, var(--verde-bosque), var(--verde-hoja));
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 1rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.02em;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    box-shadow: 0 6px 20px rgba(26,61,31,0.25);
+  }
+  .btn-submit:hover {
+    background: linear-gradient(135deg, var(--verde-hoja), var(--verde-claro));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(26,61,31,0.35);
+  }
+  .contact-info {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .contact-chip {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem;
+    color: #7a8a7b;
+    font-weight: 400;
+  }
+  .contact-chip span:first-child { font-size: 1rem; }
+  
+  /* ── 8. FOOTER ── */
+  footer { 
+    background: var(--verde-bosque); 
+    color: rgba(200,230,201,0.55); 
+    padding: 4rem 4% 2.5rem; 
+  }
+  .footer-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-col h4 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(200,230,201,0.8); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.55rem; }
+  .footer-col ul li a { color: rgba(200,230,201,0.5); text-decoration: none; font-size: 0.83rem; font-weight: 300; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--verde-lima); }
+  .footer-social { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+  .footer-social a { width: 36px; height: 36px; border-radius: 50%; background: rgba(139,195,74,0.12); border: 1px solid rgba(139,195,74,0.25); display: flex; align-items: center; justify-content: center; font-size: 1rem; text-decoration: none; transition: background 0.2s; }
+  .footer-social a:hover { background: rgba(139,195,74,0.3); }
+  .footer-bottom { max-width: 1200px; margin: 1.5rem auto 0; font-size: 0.78rem; color: rgba(200,230,201,0.35); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+  .footer-bottom strong { color: var(--verde-lima); font-weight: 600; }
+
+  @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── HERO CAROUSEL ── */
+  .hero-slide {
+    display: none;
+    width: 100%; min-height: 540px;
+    align-items: flex-end; position: relative;
+  }
+  .hero-slide.active {
+    display: flex;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .hero-slide .hero-product-visual {
+    position: absolute; right: 7%; top: 50%; transform: translateY(-50%);
+    width: 360px; height: 360px; display: flex; align-items: center; justify-content: center;
+    animation: floatHero 5s ease-in-out infinite;
+  }
+  .hero-slide .hero-product-visual .big-icon {
+    font-size: 13rem;
+    filter: drop-shadow(0 20px 60px rgba(0,0,0,0.5)) drop-shadow(0 0 40px rgba(139,195,74,0.3));
+    opacity: 0.9;
+  }
+  .hero-dots { z-index: 10; }
+  .hero-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:10; background:rgba(255,255,255,0.15); border:1.5px solid rgba(255,255,255,0.3); color:#fff; border-radius:50%; width:42px; height:42px; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all 0.2s; backdrop-filter:blur(4px); }
+  .hero-arrow:hover { background:rgba(255,255,255,0.28); transform:translateY(-50%) scale(1.08); }
+  .hero-arrow.left { left:1.5rem; }
+  .hero-arrow.right { right:1.5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1000px) {
+    .proceso-grid { grid-template-columns: repeat(2, 1fr); }
+    .caract-grid { grid-template-columns: 1fr; }
+    .caract-visual { max-width: 320px; margin: 0 auto; }
+    .novelty-container { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 800px) {
+    .products-grid { justify-content: center; }
+    .footer-inner { grid-template-columns: repeat(2, 1fr); }
+    #membresia { flex-direction: column; text-align: center; }
+    .hero-product-visual { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .nav-search { display: none; }
+    .nav-hamburger { display: flex; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .proceso-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <img src="imagenes/img2.jpg" alt="EcoSerrín logo" style="width: 50px; height: 50px; object-fit:cover; border-radius:25px;">
+    </div>
+    <div class="nav-logo-text">Eco<span>Serrín</span></div>
+  </a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#hero" class="nav-link">Inicio</a></li>
+    <li><a href="#novedades" class="nav-link">Novedades</a></li>
+    <li><a href="#categorias" class="nav-link">Productos</a></li>
+    <li><a href="#membresia" class="nav-link">Membresía</a></li>
+    <li><a href="#contacto" class="nav-link">Contáctanos</a></li>
+  </ul>
+  <div class="nav-icons">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" id="siteSearch" placeholder="Buscar en la página...">
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Menú móvil -->
+<div id="mobile-nav" style="display:none; position:fixed; top:62px; left:0; right:0; z-index:199; background:#fff; border-bottom:1px solid var(--gris-medio); box-shadow:0 8px 30px rgba(0,0,0,0.1); padding:1rem 4%;">
+  <ul style="list-style:none; display:flex; flex-direction:column; gap:0.2rem;">
+    <li><a href="#hero" onclick="closeMobileNav()" style="display:block; padding:0.7rem 0.5rem; font-size:0.95rem; font-weight:500; color:var(--texto); text-decoration:none; border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='var(--gris-claro)'" onmouseout="this.style.background='transparent'">Inicio</a></li>
+    <li><a href="#novedades" onclick="closeMobileNav()" style="display:block; padding:0.7rem 0.5rem; font-size:0.95rem; font-weight:500; color:var(--texto); text-decoration:none; border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='var(--gris-claro)'" onmouseout="this.style.background='transparent'">Novedades</a></li>
+    <li><a href="#categorias" onclick="closeMobileNav()" style="display:block; padding:0.7rem 0.5rem; font-size:0.95rem; font-weight:500; color:var(--texto); text-decoration:none; border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='var(--gris-claro)'" onmouseout="this.style.background='transparent'">Productos</a></li>    <li><a href="#proceso" onclick="closeMobileNav()" style="display:block; padding:0.7rem 0.5rem; font-size:0.95rem; font-weight:500; color:var(--texto); text-decoration:none; border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='var(--gris-claro)'" onmouseout="this.style.background='transparent'">Proceso</a></li>
+    <li><a href="#membresia" onclick="closeMobileNav()" style="display:block; padding:0.7rem 0.5rem; font-size:0.95rem; font-weight:500; color:var(--texto); text-decoration:none; border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='var(--gris-claro)'" onmouseout="this.style.background='transparent'">Membresía</a></li>
+    <li><a href="#contacto" onclick="closeMobileNav()" style="display:block; padding:0.7rem 0.5rem; font-size:0.95rem; font-weight:500; color:var(--texto); text-decoration:none; border-radius:8px; transition:background 0.2s;" onmouseover="this.style.background='var(--gris-claro)'" onmouseout="this.style.background='transparent'">Contáctanos</a></li>
+  </ul>
+</div>
+
+<section id="hero">
+
+  <!-- SLIDE 1 -->
+  <div class="hero-slide active">
+    <div class="hero-product-visual">
+      <span class="big-icon">
+<img src="imagenes/img3.png" alt="EcoSerrín logo" style="width: 450px; height: 400px; object-fit:cover; border-radius:8px;">
+    </span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Nueva colección sostenible · CBTA No.175, Guanajuato</div>
+      <h1 class="hero-title">Del <span class="highlight">residuo</span><br>a la innovación</h1>
+      <p style="text-align: justify;" class="hero-subtitle">Protector EcoSerrín — Embalaje ecológico de aserrín aglomerado</p>
+      <p style="text-align: justify;" class="hero-desc">Material de protección 100% natural fabricado con aserrín industrial reciclado y fécula. Biodegradable, resistente y sin plásticos.</p>
+      <a href="#categorias" class="btn-cta">Comprar ahora</a>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">CBTA</div><div class="lbl">No.175 Guanajuato</div></div>
+        <div class="hero-stat"><div class="num">♻️</div><div class="lbl">Economía circular</div></div>
+        <div class="hero-stat"><div class="num">🌱</div><div class="lbl">Sin plásticos</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 -->
+  <div class="hero-slide">
+    <div class="hero-product-visual">
+      <span class="big-icon">
+<img src="imagenes/img4.png" alt="EcoSerrín logo" style="width: 450px; height: 400px; object-fit:cover; border-radius:8px;">
+      </span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Línea 2026 · Moldes Adaptables</div>
+      <h1 class="hero-title">Protección <span class="highlight">a la medida</span><br>de tu producto</h1>
+      <p style="text-align: justify;" class="hero-subtitle">Esquineros modulares y protectores cilíndricos personalizados</p>
+      <p style="text-align: justify;" class="hero-desc">Diseñados para botellas artesanales y componentes electrónicos sensibles. Fabricados con pasta de aserrín optimizada en la región de Guanajuato.</p>
+      <a href="#novedades" class="btn-cta">Ver novedades</a>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">0%</div><div class="lbl">Plástico</div></div>
+        <div class="hero-stat"><div class="num">100%</div><div class="lbl">Reciclable</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 -->
+  <div class="hero-slide">
+    <div class="hero-product-visual">
+      <span class="big-icon">
+<img src="imagenes/img5.png" alt="EcoSerrín logo" style="width: 450px; height: 400px; object-fit:cover; border-radius:8px;">
+      </span>
+    </div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Proyecto estudiantil · CBTA No.175</div>
+      <h1 class="hero-title">Un futuro<br><span class="highlight">más verde</span></h1>
+      <p style="text-align: justify;" class="hero-subtitle">Apoya un proyecto 100% sustentable hecho en Guanajuato</p>
+      <p style="text-align: justify;" class="hero-desc">Únete a nuestra membresía y obtén envíos gratis, acceso anticipado a nuevos prototipos y descuentos exclusivos para socios comprometidos con el medio ambiente.</p>
+      <a href="#membresia" class="btn-cta">Únete ahora</a>
+      <div class="hero-stats">
+         <div class="hero-stat"><div class="num">100%</div><div class="lbl">Natural y biodegradable</div></div>
+        <div class="hero-stat"><div class="num">$60</div><div class="lbl">Precio por pieza</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+  </div>
+  <button class="hero-arrow left" onclick="goToSlide((currentSlide-1+3)%3)" aria-label="Anterior">&#8592;</button>
+  <button class="hero-arrow right" onclick="goToSlide((currentSlide+1)%3)" aria-label="Siguiente">&#8594;</button>
+</section>
+
+<section id="novedades">
+  <div style="max-width:1100px; margin:0 auto;">
+
+    <!-- Encabezado -->
+    <div style="text-align:center; margin-bottom:3rem;">
+      <span style="font-size: 40px;" class="novelty-badge">¿Qué es EcoSerrín?</span>
+      <h2 class="novelty-title" style="margin-top:0.7rem; font-size:2rem;">Un protector que cuida lo que importa<br>y lo que nos rodea</h2>
+      <p style="font-size: 18px;" class="novelty-desc" style="max-width:620px; margin:0.8rem auto 0; font-size:0.95rem; color:#000000">EcoSerrín es un material de embalaje 100% biodegradable fabricado con aserrín industrial reciclado y fécula de maíz. Nació en las aulas del CBTA No.175 con una misión clara: reemplazar el plástico y el unicel en los envíos cotidianos.</p>
+    </div>
+
+    <!-- Fila principal: imagen + texto -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; margin-bottom:3.5rem;">
+      <div style="background:linear-gradient(135deg,#a7ffba,#ffeeb6); border-radius:20px; aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:8rem; box-shadow:0 8px 40px rgba(26,61,31,0.08);"
+    <span class="big-icon">
+<img src="imagenes/img5.png" alt="EcoSerrín logo" style="width: 450px; height: 400px; object-fit:cover; border-radius:8px;">
+      </span>
+    </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:900; color:#2a4d30; margin-bottom:1rem;">¿De dónde viene y para qué sirve?</h3>
+        <p style="font-size: 18px; text-align: justify; color:#000000d8; line-height:2; margin-bottom:1rem;">El aserrín que usamos proviene de <strong>carpinterías y aserraderos locales</strong> de Apaseo el Grande que antes lo desechaban sin ningún aprovechamiento. Mezclado con fécula de maíz y agua, se moldea en protectores compactos capaces de absorber golpes e impactos durante el transporte.</p>
+        <p style="font-size: 18px; text-align: justify; color:#000000d8; line-height:2;">El resultado es un empaque resistente, ligero y completamente natural que se biodegrada en tan solo <strong>10 días</strong> en condiciones normales de suelo, sin dejar rastro tóxico.</p>
+        <div style="display:flex; gap:1rem; margin-top:1.5rem; flex-wrap:wrap;">
+        </div>
+      </div>
+    </div>
+</section>
+
+<section id="categorias">
+  <h2 class="section-heading">Nuestros Productos</h2>
+  <div class="products-grid">
+    <a href="#" onclick="openPage('pedir-producto');return false;" class="product-card searchable">
+      <div class="product-card-img">
+<img src="imagenes/img6.png" alt="produto" style="width: 350px; height: 350px; object-fit:cover; border-radius:8px;">
+      </div>
+      <div class="product-card-label">Protector para embalaje</div>
+      <div class="product-card-sub">15×15×4 cm · aserrín + fécula · amortiguador de impactos · 
+        <strong style="color:var(--verde-hoja)">Hacer pedido →</strong></div>
+    </a>
+    <a href="#" onclick="openPage('personalizar-molde');return false;" class="product-card searchable">
+      <div class="product-card-img">
+<img src="imagenes/img7.png" alt="Personalización de molde" style="width: 350px; height: 350px; object-fit:cover; border-radius:8px;">
+      </div>
+      <div class="product-card-label">Personalización de molde</div>
+      <div class="product-card-sub">Especifica altura, anchura y hueco a medida · 
+        <strong style="color:var(--verde-hoja)">Solicitar →</strong></div>
+    </a>
+  </div>
+</section>
+<style>
+  .product-card:hover .card-overlay { opacity: 1 !important; }
+</style>
+
+<section id="caracteristicas">
+  <div style="text-align:center; margin-bottom:2.5rem;">
+    <span class="section-tag">Especificaciones técnicas</span>
+    <h2 class="section-title">Características del producto</h2>
+  </div>
+  <div class="caract-grid">
+    <div class="caract-visual">
+      <span style="font-size:5rem">
+<img src="imagenes/img8.png" alt="Protector EcoSerrín" style="width: 450px; height: 350px; object-fit:cover; border-radius:8px;">
+      </span>
+      <span style="font-family:'Playfair Display',serif; font-size:1.1rem; color:var(--verde-bosque); font-weight:700; text-align:center; padding: 0 1rem; line-height:1.4">Protector EcoSerrín<br><span style="font-size:0.8rem; color:#5a7a5c; font-weight:300">Textura rugosa y porosa natural</span></span>
+    </div>
+    <div>
+      <div class="caract-dims">
+        <div class="caract-dim"><div class="val">15</div><div class="key">cm ancho</div></div>
+        <div class="caract-dim"><div class="val">15</div><div class="key">cm largo</div></div>
+        <div class="caract-dim"><div class="val">4</div><div class="key">cm alto</div></div>
+      </div>
+      <ul class="caract-list">
+        <li style="font-size: 16px; text-align: justify;">Coloración café claro con tonalidades naturales de madera</li>
+        <li style="font-size: 16px; text-align: justify;">Cavidad central diseñada para objetos frágiles</li>
+        <li style="font-size: 16px; text-align: justify;">Textura rugosa y porosa derivada del aserrín integrado con fécula</li>
+        <li style="font-size: 16px; text-align: justify;">Rigidez en paredes laterales tras el proceso de horneado</li>
+        <li style="font-size: 16px; text-align: justify;">Capacidad de amortiguación de impactos durante transporte</li>
+        <li style="font-size: 16px; text-align: justify;">100% biodegradable y reciclable, sin derivados plásticos</li>
+        <li style="font-size: 16px; text-align: justify;">Ligero: facilita el manejo y reduce costos de envío</li>
+        <li style="font-size: 16px; text-align: justify;">Materia prima: aserrín reciclado + fécula de maíz + agua</li>
+      </ul>
+    </div>
+  </div>
+</section>
+  
+<section id="membresia">
+  <div class="membresia-left">
+    <h2 class="membresia-title">Únete a<br><span>EcoSerrín Membership</span></h2>
+    <p class="membresia-desc">Apoya un proyecto estudiantil 100% sustentable del CBTA No.175 y obtén ventajas exclusivas.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin:1.2rem 0;">
+      <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(139,195,74,0.2); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:flex-start; gap:0.5rem;">
+        <span style="font-size:1.1rem;"
+      </span>
+        <div><div style="color:#fff; font: size 1rem; font-weight:600;">Envíos gratis</div><div style="color:rgb(255, 255, 255); font-size:0.90rem;">En toda Guanajuato</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(139,195,74,0.2); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:flex-start; gap:0.5rem;">
+        <span style="font-size:1.1rem;"></span>
+        <div><div style="color:#ffffff; font: size  1rem; font-weight:600;">Descuentos exclusivos</div><div style="color:rgb(255, 255, 255); font-size:0.90rem;">En todos los pedidos</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(139,195,74,0.2); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:flex-start; gap:0.5rem;">
+        <span style="font-size:1.1rem;"></span>
+        <div><div style="color:#fff; font: size  1rem; font-weight:600;">Acceso anticipado</div><div style="color:rgb(255, 255, 255); font-size:0.90rem;">Nuevos prototipos</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(139,195,74,0.2); border-radius:10px; padding:0.75rem 0.9rem; display:flex; align-items:flex-start; gap:0.5rem;">
+        <span style="font-size:1.1rem;"></span>
+        <div><div style="color:#ffffff; font: size  1rem; font-weight:600;">Impacto real</div><div style="color:rgb(255, 255, 255); font-size:0.90rem;">Apoya estudiantes CBTA</div></div>
+      </div>
+    </div>
+    <button onclick="openMembresiaPanel()" class="membresia-link" style="background:var(--verde-lima); color:var(--verde-bosque); border:none; padding:0.7rem 1.8rem; border-radius:50px; font-family:'DM Sans',sans-serif; font-weight:700; font-size:0.9rem; cursor:pointer; transition:all 0.25s; display:inline-flex; align-items:center; gap:0.4rem;" onmouseover="this.style.background='#a5d96a'" onmouseout="this.style.background='var(--verde-lima)'">Únete ahora →</button>
+  </div>
+  <div class="membresia-visual">
+<img src="imagenes/img12.png" alt="Protector EcoSerrín" style="width: 450px; height: 350px; object-fit:cover; border-radius:8px;">
+  </div>
+</section>
+
+<section id="contacto" class="searchable">
+  <div class="contact-header">
+    <span class="section-tag">Contáctanos</span>
+    <h2 class="section-title">Hablemos de tu proyecto</h2>
+    <p class="section-desc">Cuéntanos qué necesitas y te enviamos una muestra sin costo.</p>
+  </div>
+
+  <div class="contact-wrapper">
+    <form id="contactForm" action="https://formspree.io/f/mjgzqgpd" method="POST">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nombre</label>
+          <input type="text" name="nombre" placeholder="Tu nombre completo" required>
+        </div>
+        <div class="field">
+          <label>Empresa</label>
+          <input type="text" name="empresa" placeholder="Nombre de tu empresa">
+        </div>
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" name="correo" placeholder="tu@empresa.com" required>
+        </div>
+        <div class="field">
+          <label>Teléfono</label>
+          <input type="tel" name="telefono" placeholder="+52 000 000 0000">
+        </div>
+        <div class="field full">
+          <label>¿Qué necesitas?</label>
+          <select name="necesidad" required>
+            <option value="" disabled selected>Selecciona una opción</option>
+            <option>Muestra gratuita del producto</option>
+            <option>Cotización para volumen</option>
+            <option>Pedido personalizado</option>
+            <option>Unirme a la Membresía</option>
+            <option>Información técnica</option>
+            <option>Alianza o distribución</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Mensaje</label>
+          <textarea name="mensaje" placeholder="Cuéntanos más sobre tu proyecto o necesidad específica…" required></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn-submit">Enviar Mensaje ✉️</button>
+    </form>
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>Ayuda</h4>
+      <ul>
+        <li><a href="#" onclick="openPage('centro-ayuda');return false;">Centro de ayuda</a></li>
+        <li><a href="#" onclick="openPage('envios');return false;">Envíos</a></li>
+        <li><a href="#" onclick="openPage('devoluciones');return false;">Devoluciones</a></li>
+        <li><a href="#" onclick="openPage('metodos-pago');return false;">Métodos de pago</a></li>
+        <li><a href="#" onclick="openPage('faq');return false;">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Acerca de EcoSerrín</h4>
+      <ul>
+        <li style="font-size: 14px; color:#ffffff;"><a href="#" onclick="openPage('historia');return false;">Nuestra historia</a></li>
+        <li style="font-size: 14px; color:#ffffff;"><a href="#" onclick="openPage('cbta');return false;">CBTA No.175</a></li>
+        <li style="font-size: 14px; color:#ffffff;"><a href="#" onclick="openPage('asesor');return false;">Asesor: Dr. Jaime Regalado</a></li>
+        <li style="font-size: 14px; color:#ffffff;"><a href="#" onclick="openPage('sustentabilidad');return false;">Sustentabilidad</a></li>
+        <li style="font-size: 14px; color:#ffffff;"><a href="#" onclick="openPage('apaseo');return false;">Apaseo el Grande, Gto.</a></li>
+      </ul>
+    </div>
+    
+    <div class="footer-col">
+      <h4>Síguenos</h4>
+      <div class="footer-social">
+        <a href="#" title="Instagram">📸</a>
+        <a href="#" title="Facebook">👤</a>
+        <a href="#" title="Twitter">🐦</a>
+      </div>
+      <ul style="margin-top:1rem">
+        <li style="margin-bottom:0.4rem; font-size:0.78rem; color:rgba(200,230,201,0.6)">📧 eco.novaserrin@gmail.com</li>
+        <li style="font-size:0.78rem; color:rgba(200,230,201,0.45)">📍 Apaseo el Grande, Guanajuato</li>
+      </ul>
+        <p id="footer-sub-msg" style="font-size:0.72rem; color:var(--verde-lima); margin-top:0.3rem; display:none;">¡Gracias! Te avisaremos de novedades 🌿</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 <strong>EcoSerrín</strong> · Del residuo a la innovación · CBTA No.175 · Todos los derechos reservados</span>
+    <span>Campos · Díaz · Hernández C. · Hernández L. · Ochoa</span>
+  </div>
+</footer>
+
+
+<script>
+  // ── 1. LÓGICA DE LA BARRA DE BÚSQUEDA INTELIGENTE ──
+
+  // Mapa semántico: cada sección tiene un ID, título y palabras clave relacionadas
+  const sectionMap = [
+    {
+      id: 'hero',
+      label: 'Inicio / Producto principal',
+      keywords: ['inicio', 'home', 'principal', 'ecoserrin', 'ecoserrin', 'producto', 'protector', 'embalaje', 'ecologico', 'ecológico', 'natural', 'biodegradable', 'aserrin', 'aserrín', 'madera', 'innovacion', 'innovación', 'residuo', 'precio', '$60', 'pieza', 'comprar']
+    },
+    {
+      id: 'novedades',
+      label: 'Novedades',
+      keywords: ['novedades', 'novedad', 'nuevo', 'nueva', 'lanzamiento', 'moldes', 'adaptables', '2026', 'esquineros', 'cilindrico', 'cilíndrico', 'botellas', 'electronicos', 'electrónicos', 'guanajuato', 'modular', 'prototipo']
+    },
+    {
+      id: 'categorias',
+      label: 'Productos / Lo más buscado',
+      keywords: ['categorias', 'categorías', 'productos', 'producto', 'kit', 'empaque', 'fragil', 'frágil', 'ecommerce', 'e-commerce', 'buscado', 'comprar', 'tienda', 'pack', 'paquete', 'articulo', 'artículo']
+    },
+    {
+      id: 'proceso',
+      label: 'Proceso de elaboración',
+      keywords: ['proceso', 'elaboracion', 'elaboración', 'fabricacion', 'fabricación', 'produccion', 'producción', 'metodologia', 'metodología', 'recoleccion', 'recolección', 'limpieza', 'mezclado', 'moldeado', 'secado', 'desmolde', 'lijado', 'sellado', 'horneado', 'horno', 'sol', 'pasta', 'fecula', 'fécula', 'maiz', 'maíz', 'aglutinante', 'tamizar', 'humedad', 'rigidez', 'impactos', 'etapas', 'carpinterias', 'carpinterías', 'aserraderos', 'pasos']
+    },
+    {
+      id: 'caracteristicas',
+      label: 'Características del producto',
+      keywords: ['caracteristicas', 'características', 'especificaciones', 'tecnicas', 'técnicas', 'dimensiones', 'medidas', 'tamanio', 'tamaño', 'cm', 'centimetros', 'centímetros', 'ancho', 'largo', 'alto', 'peso', 'ligero', 'textura', 'rugosa', 'porosa', 'cavidad', 'color', 'cafe', 'café', 'resistencia', 'paredes', 'amortiguacion', 'amortiguación', 'reciclable', 'plasticos', 'plásticos', 'materia prima']
+    },
+    {
+      id: 'membresia',
+      label: 'Membresía EcoSerrín',
+      keywords: ['membresia', 'membresía', 'member', 'socio', 'socios', 'descuento', 'descuentos', 'envios', 'envíos', 'gratis', 'exclusivo', 'exclusivos', 'acceso', 'anticipado', 'unete', 'únete', 'suscripcion', 'suscripción', 'cbta', '175', 'apaseo', 'sustentable', 'estudiante', 'estudiantil']
+    },
+    {
+      id: 'contacto',
+      label: 'Contacto',
+      keywords: ['contacto', 'contactar', 'contactanos', 'contáctanos', 'mensaje', 'correo', 'email', 'telefono', 'teléfono', 'empresa', 'nombre', 'formulario', 'cotizacion', 'cotización', 'muestra', 'informacion', 'información', 'alianza', 'distribucion', 'distribución', 'proyecto', 'enviar', 'hablar', 'escribir']
+    }
+  ];
+
+  // Normaliza texto: quita acentos y pasa a minúsculas
+  function normalize(str) {
+    return str.toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  // Muestra u oculta el toast de "no encontrado"
+  function showNotFoundToast() {
+    let toast = document.getElementById('search-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'search-toast';
+      toast.style.cssText = `
+        position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%);
+        background: #c0392b; color: #fff;
+        padding: 0.75rem 1.6rem; border-radius: 50px;
+        font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        z-index: 9999; opacity: 0; transition: opacity 0.3s ease;
+        pointer-events: none; white-space: nowrap;
+      `;
+      document.body.appendChild(toast);
+    }
+    toast.textContent = '⚠️ Palabra no encontrada o mal escrita, vuelve a intentarlo';
+    toast.style.opacity = '1';
+    clearTimeout(toast._hideTimer);
+    toast._hideTimer = setTimeout(() => { toast.style.opacity = '0'; }, 3000);
+  }
+
+  // Muestra el indicador de "resultado X de N" en la barra de búsqueda
+  function showSearchBadge(current, total) {
+    let badge = document.getElementById('search-badge');
+    if (!badge) {
+      badge = document.createElement('span');
+      badge.id = 'search-badge';
+      badge.style.cssText = `
+        font-size: 0.72rem; color: var(--verde-hoja); font-weight: 600;
+        white-space: nowrap; flex-shrink: 0;
+      `;
+      const searchBar = document.querySelector('.nav-search');
+      if (searchBar) searchBar.appendChild(badge);
+    }
+    badge.textContent = total > 1 ? `${current}/${total}` : '';
+  }
+
+  function hideSearchBadge() {
+    const badge = document.getElementById('search-badge');
+    if (badge) badge.textContent = '';
+  }
+
+  // Resalta y hace scroll al elemento objetivo
+  function highlightAndScroll(el) {
+    // Quitar resaltado anterior
+    document.querySelectorAll('.search-highlight').forEach(e => {
+      e.classList.remove('search-highlight');
+      e.style.outline = '';
+      e.style.boxShadow = '';
+    });
+
+    el.style.transition = 'outline 0.3s ease, box-shadow 0.3s ease';
+    el.style.outline = '3px solid var(--verde-lima)';
+    el.style.boxShadow = '0 0 24px rgba(139, 195, 74, 0.55)';
+    el.classList.add('search-highlight');
+
+    setTimeout(() => {
+      el.style.outline = '';
+      el.style.boxShadow = '';
+      el.classList.remove('search-highlight');
+    }, 2500);
+
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  let lastSearchTerm = '';
+  let lastMatchIndex = -1;
+  let lastMatches = [];
+
+  function executeSearch(inputValue) {
+    const raw = inputValue.trim();
+    if (raw === '') {
+      hideSearchBadge();
+      return;
+    }
+
+    const terms = normalize(raw).split(/\s+/); // soporte multi-palabra
+
+    // Calcular puntuación por sección
+    const scored = sectionMap.map(section => {
+      let score = 0;
+      const label = normalize(section.label);
+
+      terms.forEach(term => {
+        // Coincidencia directa en keywords
+        section.keywords.forEach(kw => {
+          const normKw = normalize(kw);
+          if (normKw === term) score += 10;
+          else if (normKw.includes(term) || term.includes(normKw)) score += 5;
+        });
+        // Coincidencia en el label de la sección
+        if (label.includes(term)) score += 8;
+        // Coincidencia en el texto real del DOM
+        const el = document.getElementById(section.id);
+        if (el && normalize(el.textContent).includes(term)) score += 3;
+      });
+
+      return { ...section, score };
+    }).filter(s => s.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (scored.length === 0) {
+      showNotFoundToast();
+      hideSearchBadge();
+      lastMatches = [];
+      lastSearchTerm = raw;
+      lastMatchIndex = -1;
+      return;
+    }
+
+    // Si es la misma búsqueda, ciclar entre resultados; si es nueva, ir al primero
+    if (normalize(raw) === normalize(lastSearchTerm) && lastMatches.length > 0) {
+      lastMatchIndex = (lastMatchIndex + 1) % lastMatches.length;
+    } else {
+      lastMatches = scored;
+      lastMatchIndex = 0;
+      lastSearchTerm = raw;
+    }
+
+    const target = lastMatches[lastMatchIndex];
+    const el = document.getElementById(target.id);
+    if (el) {
+      highlightAndScroll(el);
+      showSearchBadge(lastMatchIndex + 1, lastMatches.length);
+    }
+  }
+
+  // Eventos del input
+  document.getElementById('siteSearch').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      executeSearch(this.value);
+    }
+  });
+
+  let searchTimeout;
+  document.getElementById('siteSearch').addEventListener('input', function(e) {
+    clearTimeout(searchTimeout);
+    const val = this.value;
+    if (val.trim() === '') { hideSearchBadge(); return; }
+    searchTimeout = setTimeout(() => {
+      executeSearch(val);
+    }, 700);
+  });
+
+  // ── 2. CARRUSEL DEL HERO ──
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let slideTimer;
+
+  function goToSlide(index) {
+    slides[currentSlide].classList.remove('active');
+    dots[currentSlide].classList.remove('active');
+    currentSlide = index;
+    slides[currentSlide].classList.add('active');
+    dots[currentSlide].classList.add('active');
+    resetTimer();
+  }
+
+  function nextSlide() {
+    goToSlide((currentSlide + 1) % slides.length);
+  }
+
+  function resetTimer() {
+    clearInterval(slideTimer);
+    slideTimer = setInterval(nextSlide, 4500);
+  }
+
+  resetTimer();
+
+  // Hero: pausar en hover
+  const heroSection = document.getElementById('hero');
+  if (heroSection) {
+    heroSection.addEventListener('mouseenter', () => clearInterval(slideTimer));
+    heroSection.addEventListener('mouseleave', () => resetTimer());
+  }
+
+  // ── BARRA DE ANUNCIOS ROTATORIA ──
+  const annMsgs = [
+    { text: '🌿 Envíos y devoluciones gratis en Guanajuato para miembros EcoSerrín', link: '#membresia' },
+    { text: '💰 Protector estándar 15×15×4 cm desde $60 MXN — 100% biodegradable', link: '#categorias' },
+    { text: '🏫 Proyecto estudiantil CBTA No.175 · Apaseo el Grande, Guanajuato', link: '#contacto' },
+    { text: '🆕 Línea de Moldes Adaptables 2026 — Esquineros y cilíndricos ¡próximamente!', link: '#novedades' }
+  ];
+  let annIdx = 0;
+  function rotateAnn() {
+    annIdx = (annIdx + 1) % annMsgs.length;
+    const bar = document.getElementById('ann-bar');
+    if (!bar || bar.style.display === 'none') return;
+    const txt = document.getElementById('ann-text');
+    const lnk = document.getElementById('ann-link');
+    if (txt) { txt.style.opacity = '0'; setTimeout(() => { txt.textContent = annMsgs[annIdx].text; txt.style.opacity = '1'; }, 300); }
+    if (lnk) lnk.href = annMsgs[annIdx].link;
+  }
+  const annText = document.getElementById('ann-text');
+  if (annText) { annText.textContent = annMsgs[0].text; annText.style.transition = 'opacity 0.3s'; }
+  setInterval(rotateAnn, 4000);
+
+  // ── NAV: SOMBRA AL SCROLL + LINK ACTIVO ──
+  const navEl = document.getElementById('main-nav');
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    // Sombra
+    if (navEl) navEl.classList.toggle('scrolled', window.scrollY > 10);
+    // Link activo
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    document.querySelectorAll('.nav-link').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+
+  // ── HAMBURGUESA MÓVIL ──
+  function toggleMobileNav() {
+    const mn = document.getElementById('mobile-nav');
+    const btn = document.getElementById('nav-hamburger');
+    const open = mn.style.display === 'none' || mn.style.display === '';
+    mn.style.display = open ? 'block' : 'none';
+    if (btn) btn.classList.toggle('open', open);
+  }
+  function closeMobileNav() {
+    const mn = document.getElementById('mobile-nav');
+    const btn = document.getElementById('nav-hamburger');
+    mn.style.display = 'none';
+    if (btn) btn.classList.remove('open');
+  }
+
+  // ── SELECTOR DE FORMA DEL HUECO ──
+  function selectForma(val) {
+    document.getElementById('forma-rect').classList.toggle('selected', val === 'cuadrado');
+    document.getElementById('forma-circ').classList.toggle('selected', val === 'circular');
+    document.getElementById('forma-rect').style.borderColor = val === 'cuadrado' ? 'var(--verde-hoja)' : '';
+    document.getElementById('forma-rect').style.background  = val === 'cuadrado' ? '#f0f9e8' : '#fff';
+    document.getElementById('forma-circ').style.borderColor = val === 'circular' ? 'var(--verde-hoja)' : '';
+    document.getElementById('forma-circ').style.background  = val === 'circular' ? '#f0f9e8' : '#fff';
+    const radio = document.querySelector(`input[name="forma-hueco"][value="${val}"]`);
+    if (radio) radio.checked = true;
+  }
+
+  // ── PANEL MEMBRESÍA ──
+  function openMembresiaPanel() {
+    openPage('membresia-registro');
+  }
+
+  // ── FOOTER SUSCRIPCIÓN ──
+  function footerSubscribe() {
+    const email = document.getElementById('footer-email')?.value.trim();
+    if (!email || !email.includes('@')) return;
+    document.getElementById('footer-sub-msg').style.display = 'block';
+    document.getElementById('footer-email').value = '';
+  }
+
+  // ── 3. LÓGICA DE ENVÍO SEGURO DE FORMSPREE POR AJAX ──
+  document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const form = this;
+    const data = new FormData(form);
+    const button = form.querySelector('.btn-submit');
+    
+    button.textContent = "Enviando... ⏳";
+    button.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        alert('¡Gracias por comunicarte con EcoSerrín! Tu mensaje ha sido enviado con éxito');
+        form.reset(); 
+      } else {
+        alert('Hubo un problema al procesar el envío. Por favor, asegúrate de haber confirmado tu cuenta Formspree.');
+      }
+    } catch (error) {
+      // Respaldo tradicional si el navegador bloquea la consulta asíncrona local
+      form.submit();
+    } finally {
+      button.textContent = "Enviar Mensaje ✉️";
+      button.disabled = false;
+    }
+  });
+</script>
+
+<!-- ══════════════════════════════════════════════
+     SISTEMA DE PÁGINAS INTERNAS (FOOTER)
+══════════════════════════════════════════════ -->
+<div id="page-overlay" style="display:none; position:fixed; inset:0; z-index:5000; background:rgba(14,30,15,0.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);" onclick="closePage(event)"></div>
+
+<div id="page-panel" style="display:none; position:fixed; top:0; right:0; height:100%; width:min(680px,100%); z-index:5001; background:#fff; box-shadow:-12px 0 60px rgba(0,0,0,0.22); overflow-y:auto; font-family:'DM Sans',sans-serif; transform:translateX(100%); transition:transform 0.38s cubic-bezier(.4,0,.2,1);">
+
+  <!-- CABECERA DEL PANEL -->
+  <div style="position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid #e0e0e0; display:flex; align-items:center; justify-content:space-between; padding:1rem 1.5rem;">
+    <div style="display:flex; align-items:center; gap:0.6rem;">
+      <div style="width:28px; height:28px; border-radius:6px; overflow:hidden; flex-shrink:0;"><img src="imagenes/img2.jpg" alt="EcoSerrín logo" style="width:100%; height:100%; object-fit:cover; display:block;"></div>
+      <span style="font-family:'Playfair Display',serif; font-weight:900; font-size:1rem; color:#1a3d1f;">Eco<span style="color:#8bc34a;">Serrín</span></span>
+    </div>
+    <button onclick="closePage()" style="border:none; background:#f5f5f5; border-radius:50%; width:36px; height:36px; font-size:1.1rem; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#444; transition:background 0.2s;" onmouseover="this.style.background='#e0e0e0'" onmouseout="this.style.background='#f5f5f5'">✕</button>
+  </div>
+
+  <!-- CONTENIDO DINÁMICO -->
+  <div id="page-content" style="padding:2rem 1.8rem 3rem;"></div>
+</div>
+
+<style>
+  .page-h1 { font-family:'Playfair Display',serif; font-size:1.9rem; font-weight:900; color:#1a3d1f; margin-bottom:0.4rem; }
+  .page-badge { display:inline-block; background:#f0f9e8; color:#2d6a2f; font-size:0.72rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; padding:0.25rem 0.75rem; border-radius:50px; margin-bottom:1.2rem; border:1px solid #c8e6c9; }
+  .page-section { margin-bottom:1.8rem; }
+  .page-section h3 { font-size:0.95rem; font-weight:700; color:#1a3d1f; margin-bottom:0.7rem; display:flex; align-items:center; gap:0.4rem; }
+  .page-section p, .page-section li { font-size:0.88rem; color:#444; line-height:1.7; }
+  .page-section ul { padding-left:1.2rem; }
+  .page-section ul li { margin-bottom:0.35rem; }
+  .page-card { background:#f9fdf4; border:1px solid #c8e6c9; border-radius:12px; padding:1.1rem 1.3rem; margin-bottom:1rem; }
+  .page-card h4 { font-size:0.9rem; font-weight:700; color:#1a3d1f; margin-bottom:0.35rem; }
+  .page-card p { font-size:0.83rem; color:#555; line-height:1.6; }
+  .page-divider { border:none; border-top:1px solid #e8f5e9; margin:1.5rem 0; }
+  .page-tag { display:inline-block; background:#e8f5e9; color:#2d6a2f; font-size:0.75rem; font-weight:600; padding:0.2rem 0.6rem; border-radius:50px; margin:0.2rem; }
+
+  /* Panel de pedido — opciones de molde, hueco y forma */
+  .ped-option { display:flex; align-items:center; gap:0.75rem; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:12px; padding:0.85rem 1rem; cursor:pointer; transition:all 0.2s; }
+  .ped-option:has(input:checked) { border-color:var(--verde-hoja); background:#f0f9e8; }
+  .ped-option input[type=radio] { accent-color:var(--verde-hoja); width:16px; height:16px; flex-shrink:0; }
+  .ped-option-body { flex:1; display:flex; flex-direction:column; gap:0.15rem; }
+  .ped-opt-title { font-size:0.88rem; font-weight:600; color:#1a3d1f; }
+  .ped-opt-sub { font-size:0.75rem; color:#666; font-weight:300; }
+  .ped-opt-price { font-family:'Playfair Display',serif; font-size:1rem; font-weight:900; color:var(--verde-hoja); flex-shrink:0; }
+  .ped-forma-opt { display:flex; flex-direction:column; align-items:center; justify-content:center; border:2px solid rgba(45,106,47,0.15); border-radius:14px; padding:1rem 0.8rem; cursor:pointer; transition:all 0.22s; text-align:center; background:#fff; }
+  .ped-forma-opt:hover { border-color:var(--verde-hoja); background:#f4fbf4; }
+  .ped-forma-opt.selected { border-color:var(--verde-hoja); background:#f0f9e8; }
+
+  /* Nuevos selectores visuales de lista */
+  .psel-item { display:flex; align-items:center; gap:0.8rem; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.12); border-radius:11px; padding:0.8rem 1rem; cursor:pointer; transition:all 0.18s; }
+  .psel-item:hover { border-color:var(--verde-hoja); background:#f0f9e8; }
+  .psel-item.psel-active { border-color:var(--verde-hoja); background:#e8f5e9; }
+  .psel-hueco { border-color:rgba(229,169,59,0.25); background:#fffbf0; }
+  .psel-hueco:hover { border-color:#e5a93b; background:#fff8e1; }
+  .psel-hueco.psel-active { border-color:#c68a00; background:#fff3cd; }
+  .psel-dot { width:16px; height:16px; border-radius:50%; border:2px solid #ccc; flex-shrink:0; transition:all 0.18s; }
+  .psel-active .psel-dot { border-color:var(--verde-hoja); background:var(--verde-hoja); box-shadow:0 0 0 3px rgba(74,158,77,0.15); }
+  .psel-hueco.psel-active .psel-dot { border-color:#c68a00; background:#e5a93b; box-shadow:0 0 0 3px rgba(229,169,59,0.2); }
+  .psel-main { font-size:0.87rem; font-weight:600; color:#1a3d1f; flex:1; }
+  .psel-sub { font-size:0.73rem; color:#777; flex:2; }
+  .psel-price { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:900; color:var(--verde-hoja); flex-shrink:0; }
+  .psel-forma { display:flex; flex-direction:column; align-items:center; justify-content:center; border:2px solid rgba(45,106,47,0.15); border-radius:12px; padding:0.9rem 0.6rem; cursor:pointer; transition:all 0.2s; text-align:center; background:#fff; gap:0.3rem; }
+  .psel-forma:hover { border-color:var(--verde-hoja); background:#f4fbf4; }
+  .psel-forma-active { border-color:var(--verde-hoja) !important; background:#e8f5e9 !important; }
+  /* Campos de panel */
+  .pf-label { font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em; }
+  .pf-input { font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--verde-bosque); background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%; transition:border-color 0.2s; }
+  .pf-input:focus { border-color:var(--verde-hoja); background:#fff; }
+  .page-highlight { background:linear-gradient(135deg,#1a3d1f,#2d6a2f); color:#fff; border-radius:14px; padding:1.2rem 1.4rem; margin-bottom:1.5rem; }
+  .page-highlight p { color:rgba(255,255,255,0.85); font-size:0.85rem; line-height:1.65; }
+  .page-highlight strong { color:#8bc34a; }
+
+  /* ── CUSTOM DROPDOWN (mismo estilo que la imagen) ── */
+  .csel-wrapper { position:relative; width:100%; user-select:none; }
+  .csel-trigger {
+    display:flex; align-items:center; justify-content:space-between;
+    background:#fff; border:1.5px solid rgba(45,106,47,0.2);
+    border-radius:12px; padding:0.85rem 1rem;
+    font-family:'DM Sans',sans-serif; font-size:0.92rem;
+    color:#1a3d1f; font-weight:500; cursor:pointer;
+    transition:border-color 0.2s, box-shadow 0.2s;
+  }
+  .csel-trigger:hover { border-color:var(--verde-hoja); }
+  .csel-trigger.open {
+    border-color:var(--verde-hoja);
+    box-shadow:0 0 0 3px rgba(74,158,77,0.12);
+    border-bottom-left-radius:0;
+    border-bottom-right-radius:0;
+  }
+  .csel-arrow { font-size:0.68rem; color:#888; transition:transform 0.2s; flex-shrink:0; }
+  .csel-trigger.open .csel-arrow { transform:rotate(180deg); }
+  .csel-list {
+    display:none; position:absolute; top:100%; left:0; right:0; z-index:300;
+    background:#fff; border:1.5px solid var(--verde-hoja);
+    border-top:none;
+    border-bottom-left-radius:12px; border-bottom-right-radius:12px;
+    box-shadow:0 8px 30px rgba(26,61,31,0.13);
+    max-height:260px; overflow-y:auto;
+  }
+  .csel-list.open { display:block; }
+  .csel-option {
+    display:flex; align-items:center; gap:0.7rem;
+    padding:0.72rem 1rem;
+    font-family:'DM Sans',sans-serif;
+    cursor:pointer; transition:background 0.14s;
+    border-bottom:1px solid #f0f7f0;
+  }
+  .csel-option:last-child { border-bottom:none; }
+  .csel-option:hover { background:#f0f9e8; }
+  .csel-option.csel-selected { background:#e8f5e9; }
+  .csel-opt-emoji { font-size:1.15rem; flex-shrink:0; }
+  .csel-opt-body { flex:1; min-width:0; }
+  .csel-opt-title { font-size:0.87rem; font-weight:600; color:#1a3d1f; }
+  .csel-opt-sub { font-size:0.72rem; color:#888; margin-top:0.1rem; }
+  .csel-opt-price { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:900; color:var(--verde-hoja); flex-shrink:0; }
+  /* variante ámbar para huecos */
+  .csel-trigger.amber { border-color:rgba(229,169,59,0.35); background:#fffbf0; color:#7a5800; }
+  .csel-trigger.amber:hover, .csel-trigger.amber.open { border-color:#c68a00; box-shadow:0 0 0 3px rgba(229,169,59,0.15); }
+  .csel-list.amber { border-color:#c68a00; }
+  .csel-option.amber:hover { background:#fff8e1; }
+  .csel-option.amber.csel-selected { background:#fff3cd; }
+  .csel-opt-title.amber { color:#7a5800; }
+</style>
+
+<script>
+// ── PÁGINAS DE FOOTER ──
+const pages = {
+
+  'centro-ayuda': `
+    <div class="page-badge">Centro de Ayuda</div>
+    <h1 class="page-h1">¿En qué podemos ayudarte?</h1>
+    <div class="page-highlight"><p>Estamos aquí para resolver cualquier duda sobre nuestros productos, pedidos y proyectos. Al ser un proyecto estudiantil, respondemos con mucho gusto y dedicación.</p></div>
+    <div class="page-section">
+      <h3>📦 Sobre tus pedidos</h3>
+      <div class="page-card"><h4>¿Cómo hago un pedido?</h4><p>Puedes contactarnos directamente a través del formulario de contacto en la sección <strong>"Contáctanos"</strong> de esta misma página, indicando la cantidad y el uso que le darás al producto.</p></div>
+      <div class="page-card"><h4>¿Cuánto tarda en llegar mi pedido?</h4><p>El tiempo de entrega es de <strong>3 a 7 días hábiles</strong> dependiendo de la ubicación. Para pedidos en Apaseo el Grande y municipios cercanos la entrega puede ser en 1-2 días.</p></div>
+      <div class="page-card"><h4>¿Puedo personalizar el tamaño del protector?</h4><p>Sí. La línea de Moldes Adaptables 2026 permite diseñar protectores a medida. Contáctanos con las dimensiones de tu producto y lo cotizamos sin costo.</p></div>
+    </div>
+    <div class="page-section">
+      <h3>📬 Contacto directo</h3>
+      <p>Escríbenos a <strong>eco.novaserrin@gmail.com</strong> o utiliza el formulario de contacto de la página. Respondemos en menos de 24 horas en días hábiles.</p>
+    </div>`,
+
+  'envios': `
+    <div class="page-badge">Política de Envíos</div>
+    <h1 class="page-h1">Envíos</h1>
+    <div class="page-highlight"><p><strong>Envíos y devoluciones gratuitos</strong> en todos los pedidos dentro de la región de Guanajuato para miembros EcoSerrín.</p></div>
+    <div class="page-section">
+      <h3>🚚 Zonas de envío</h3>
+      <div class="page-card"><h4>Apaseo el Grande y municipios cercanos</h4><p>Entrega en <strong>1 a 2 días hábiles</strong> sin costo adicional. Coordenamos el punto de entrega directamente contigo.</p></div>
+      <div class="page-card"><h4>Estado de Guanajuato</h4><p>Entrega de <strong>3 a 5 días hábiles</strong>. Para miembros EcoSerrín el envío es gratuito; para no miembros se calcula según la distancia.</p></div>
+      <div class="page-card"><h4>Resto de la República</h4><p>Entrega de <strong>5 a 7 días hábiles</strong> mediante paquetería. El costo se cotiza al momento del pedido. Empacamos con nuestros propios protectores EcoSerrín 🌿</p></div>
+    </div>
+    <div class="page-section">
+      <h3>📋 Condiciones generales</h3>
+      <ul>
+        <li>Los pedidos se procesan de lunes a viernes en horario escolar.</li>
+        <li>Recibirás confirmación por correo al validar tu pedido.</li>
+        <li>El embalaje de envío es 100% EcoSerrín — contribuyes al proyecto al recibirlo.</li>
+        <li>Pedidos mayores a 50 piezas tienen atención prioritaria.</li>
+      </ul>
+    </div>`,
+
+  'devoluciones': `
+    <div class="page-badge">Devoluciones</div>
+    <h1 class="page-h1">Política de Devoluciones</h1>
+    <div class="page-highlight"><p>Tu satisfacción es lo más importante. Si el producto no cumple tus expectativas, lo resolvemos sin complicaciones.</p></div>
+    <div class="page-section">
+      <h3>✅ ¿Cuándo aplica una devolución?</h3>
+      <ul>
+        <li>El producto llegó dañado o en mal estado.</li>
+        <li>La cantidad recibida no coincide con la del pedido.</li>
+        <li>El producto no corresponde al modelo solicitado.</li>
+        <li>Defecto de fabricación visible (bordes irregulares severos, fractura interna).</li>
+      </ul>
+    </div>
+    <div class="page-section">
+      <h3>📝 Proceso de devolución</h3>
+      <div class="page-card"><h4>1. Notifícanos dentro de 7 días</h4><p>Envía un correo a <strong>eco.novaserrin@gmail.com</strong> con el asunto "Devolución" y adjunta fotos del producto y tu número de pedido.</p></div>
+      <div class="page-card"><h4>2. Evaluación</h4><p>En menos de 48 horas te confirmamos si procede la devolución o reposición.</p></div>
+      <div class="page-card"><h4>3. Recolección o reposición</h4><p>Coordinamos la recolección sin costo o enviamos piezas de reposición en el siguiente lote.</p></div>
+    </div>
+    <div class="page-section">
+      <h3>⚠️ Condiciones</h3>
+      <p>Al ser un proyecto estudiantil con producción artesanal, variaciones menores en textura o color son normales y no aplican como defecto. Cada pieza es hecha a mano con material natural.</p>
+    </div>`,
+
+  'metodos-pago': `
+    <div class="page-badge">Métodos de Pago</div>
+    <h1 class="page-h1">Métodos de Pago</h1>
+    <div class="page-section">
+      <h3>💳 Opciones disponibles</h3>
+      <div class="page-card"><h4>Transferencia bancaria / SPEI</h4><p>El método más común. Te proporcionamos la CLABE interbancaria al confirmar tu pedido. Sin comisiones adicionales.</p></div>
+      <div class="page-card"><h4>Efectivo en punto de entrega</h4><p>Para pedidos locales en Apaseo el Grande y municipios cercanos puedes pagar al momento de recibir el producto.</p></div>
+      <div class="page-card"><h4>CoDi / Pago digital</h4><p>Aceptamos pagos mediante CoDi (código QR bancario). Rápido y sin contacto.</p></div>
+    </div>
+    <div class="page-section">
+      <h3>📄 Facturación</h3>
+      <p>Al ser un proyecto estudiantil en etapa de desarrollo, actualmente <strong>no emitimos facturas fiscales</strong>. Podemos generar un comprobante de pago simple para tus registros internos.</p>
+    </div>
+    <div class="page-section">
+      <h3>🔒 Seguridad</h3>
+      <p>No almacenamos datos bancarios. Todos los pagos son gestionados directamente entre el comprador y el equipo EcoSerrín con total transparencia.</p>
+    </div>`,
+
+  'faq': `
+    <div class="page-badge">FAQ</div>
+    <h1 class="page-h1">Preguntas Frecuentes</h1>
+    <div class="page-section">
+      <div class="page-card"><h4>¿El protector EcoSerrín es realmente biodegradable?</h4><p>Sí. Está fabricado con aserrín industrial reciclado y fécula de maíz como aglutinante. Ambos materiales se descomponen de forma natural sin dejar residuos tóxicos.</p></div>
+      <div class="page-card"><h4>¿Aguanta el mismo peso que el unicel o el plástico burbuja?</h4><p>El protector EcoSerrín absorbe impactos gracias a su estructura porosa. Para objetos de hasta 5 kg en cajas estándar de e-commerce es una alternativa completamente funcional.</p></div>
+      <div class="page-card"><h4>¿Se puede mojar?</h4><p>La resistencia a la humedad es limitada. Recomendamos usarlo en empaques sellados o con bolsa de polietileno reciclado en caso de exposición a humedad directa.</p></div>
+      <div class="page-card"><h4>¿Tienen pedido mínimo?</h4><p>El punto de equilibrio del proyecto es <strong>17 piezas</strong>, pero aceptamos pedidos desde 1 unidad. Para volúmenes mayores a 50 piezas ofrecemos precio preferencial.</p></div>
+      <div class="page-card"><h4>¿Puedo visitar el taller?</h4><p>Sí, con cita previa. El proceso de elaboración se realiza en las instalaciones del <strong>CBTA No.175, Apaseo el Grande, Guanajuato</strong>. Contáctanos para coordinar una visita.</p></div>
+      <div class="page-card"><h4>¿El producto está patentado?</h4><p>El proyecto está en proceso de registro como innovación estudiantil. Por el momento los protocolos de fabricación son uso interno del equipo EcoSerrín.</p></div>
+    </div>`,
+
+  'historia': `
+    <div class="page-badge">Nuestra Historia</div>
+    <h1 class="page-h1">Del aula al mercado</h1>
+    <div class="page-highlight"><p>EcoSerrín nació de una pregunta simple: <strong>¿Qué hacemos con el aserrín que se desperdicia en carpinterías y aserraderos?</strong></p></div>
+    <div class="page-section">
+      <h3>El origen</h3>
+      <p>Un grupo de estudiantes del CBTA No.175 en Apaseo el Grande, Guanajuato, detectó que toneladas de aserrín industrial se desechan diariamente en la región sin ningún aprovechamiento. Con orientación del Dr. Jaime Regalado, el equipo desarrolló una pasta aglomerada de aserrín y fécula de maíz capaz de moldearse en protectores de embalaje.</p>
+    </div>
+    <div class="page-section">
+      <h3>El desarrollo</h3>
+      <p>Después de decenas de pruebas ajustando proporciones de mezcla, tiempos de secado y métodos de moldeado, el equipo logró un producto con la rigidez suficiente para proteger objetos frágiles en envíos de e-commerce, sin usar ningún plástico.</p>
+    </div>
+    <div class="page-section">
+      <h3>Hoy</h3>
+      <p>EcoSerrín es un proyecto estudiantil activo que busca crecer a producción regional. En 2026 lanzamos la <strong>Línea de Moldes Adaptables</strong>, expandiendo la gama a protectores cilíndricos y esquineros personalizados.</p>
+    </div>
+    <div class="page-section">
+      <h3>El equipo</h3>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
+        <span class="page-tag">Campos Jiménez Andrés</span><span class="page-tag">Ricardo Gael Ochoa Piña</span>
+        <span class="page-tag">Edgar Everardo Díaz Sarabia</span><span class="page-tag">Lisset Hernandez Lara</span>
+        <span class="page-tag">Nataly Jimena Hernandez Carreño</span>
+      </div>
+    </div>`,
+
+  'cbta': `
+    <div class="page-badge">CBTA No.175</div>
+    <h1 class="page-h1">Centro de Bachillerato Tecnológico Agropecuario No.175</h1>
+    <div class="page-highlight"><p>Una institución de educación media superior tecnológica ubicada en <strong>Apaseo el Grande, Guanajuato</strong>, donde los estudiantes desarrollan proyectos con impacto real en su comunidad.</p></div>
+    <div class="page-section">
+      <h3>Sobre la institución</h3>
+      <p>El CBTA No.175 es parte de la Dirección General de Educación Tecnológica Agropecuaria (DGETA). Forma a jóvenes en bachillerato tecnológico con énfasis en ciencias agropecuarias, biológicas y emprendimiento productivo.</p>
+    </div>
+    <div class="page-section">
+      <h3>Compromiso con la sustentabilidad</h3>
+      <p>La institución impulsa proyectos productivos sustentables como EcoSerrín, donde los alumnos aplican el conocimiento técnico para resolver problemas reales de su entorno, como el aprovechamiento de residuos industriales de la región.</p>
+    </div>
+    <div class="page-section">
+      <h3>Ubicación</h3>
+      <div class="page-card"><h4>CBTA No.175</h4><p>Apaseo el Grande, Guanajuato, México.<br>Región del Bajío — corazón industrial y agropecuario del país.</p></div>
+    </div>`,
+
+  'asesor': `
+    <div class="page-badge">Asesor del Proyecto</div>
+    <h1 class="page-h1">Dr. Jaime Regalado</h1>
+    <div class="page-highlight"><p>El guía académico y técnico detrás del proyecto EcoSerrín, con profunda vocación por el desarrollo sustentable y la educación tecnológica.</p></div>
+    <div class="page-section">
+      <h3>Rol en EcoSerrín</h3>
+      <p>El Dr. Jaime Regalado es el asesor técnico del proyecto EcoSerrín en el CBTA No.175. Su acompañamiento fue clave para estructurar el proceso de elaboración, definir las proporciones de la pasta aglomerada y orientar al equipo en las pruebas de resistencia y calidad del producto.</p>
+    </div>
+    <div class="page-section">
+      <h3>Su visión</h3>
+      <p>El Dr. Regalado cree firmemente en que la educación tecnológica puede generar soluciones concretas a problemas ambientales locales. EcoSerrín es un ejemplo de esa filosofía: tomar un residuo ignorado y convertirlo en un producto con valor económico y ecológico.</p>
+    </div>
+    <div class="page-section">
+      <h3>🎓 Institución</h3>
+      <div class="page-card"><h4>CBTA No.175 — Apaseo el Grande, Gto.</h4><p>Docente e investigador vinculado a proyectos productivos sustentables con estudiantes de bachillerato tecnológico en la región del Bajío.</p></div>
+    </div>`,
+
+  'sustentabilidad': `
+    <div class="page-badge">Sustentabilidad</div>
+    <h1 class="page-h1">Nuestro compromiso con el planeta</h1>
+    <div class="page-highlight"><p>EcoSerrín no es solo un producto — es una forma de demostrar que la <strong>economía circular</strong> es posible desde una comunidad estudiantil en Guanajuato.</p></div>
+    <div class="page-section">
+      <h3>Economía circular</h3>
+      <p>El aserrín que utilizamos proviene de carpinterías y aserraderos locales que antes lo desechaban. Al convertirlo en protectores de embalaje, cerramos el ciclo: un residuo se convierte en un insumo productivo sin necesidad de materia prima nueva.</p>
+    </div>
+    <div class="page-section">
+      <h3>🌎 Impacto ambiental vs plástico tradicional</h3>
+      <div class="page-card"><h4>Sin plásticos</h4><p>A diferencia del unicel (poliestireno expandido) y el plástico burbuja, EcoSerrín se degrada naturalmente en pocas semanas en condiciones de composta o suelo húmedo.</p></div>
+      <div class="page-card"><h4>Huella de carbono reducida</h4><p>La materia prima es local (aserrín de la región), el proceso de fabricación es manual y el aglutinante (fécula de maíz) es de origen vegetal renovable.</p></div>
+      <div class="page-card"><h4>100% reciclable</h4><p>Al final de su vida útil, el protector EcoSerrín puede triturarse y reintegrarse como materia prima para nuevas piezas o usarse como abono orgánico.</p></div>
+    </div>
+    <div class="page-section">
+      <h3>🎯 Nuestra meta</h3>
+      <p>Reemplazar el 1% del uso de unicel en empaques de e-commerce en la región del Bajío para 2027, comenzando por pequeños productores locales y artesanos de Guanajuato.</p>
+    </div>`,
+
+  'pedir-producto': `
+    <div class="page-badge">🛒 Hacer Pedido</div>
+    <h1 class="page-h1">Protector para Embalaje</h1>
+    <div class="page-highlight">
+      <p>Selecciona las opciones y envía tu pedido. Fabricado con <strong>aserrín reciclado + fécula de maíz</strong>, 100% biodegradable. Te confirmamos en menos de 24 h.</p>
+    </div>
+
+    <div class="page-section">
+      <h3>📐 1. Tamaño del molde</h3>
+      <p style="font-size:0.82rem;color:#888;margin-bottom:0.7rem;">Medidas externas del protector — toca para seleccionar:</p>
+      <div class="csel-wrapper" style="margin-bottom:1.4rem;">
+        <div class="csel-trigger" id="csel-molde-trigger" onclick="cselToggle('molde')">
+          <span id="csel-molde-label">Chico — 10×10×3 cm · $45</span>
+          <span class="csel-arrow">▼</span>
+        </div>
+        <div class="csel-list" id="csel-molde-list">
+          <div class="csel-option csel-selected" data-val="Chico — 10×10×3 cm ($45)" onclick="cselPick(this,'molde','Chico — 10×10×3 cm · $45')">
+            <div class="csel-opt-body"><div class="csel-opt-title">Chico — 10×10×3 cm</div><div class="csel-opt-sub">Joyas, accesorios pequeños, electrónicos compactos</div></div>
+            <span class="csel-opt-price">$45</span>
+          </div>
+          <div class="csel-option" data-val="Estándar — 15×15×4 cm ($60)" onclick="cselPick(this,'molde','Estándar — 15×15×4 cm · $60 ⭐')">
+            <div class="csel-opt-body"><div class="csel-opt-title">Estándar — 15×15×4 cm <span style="background:var(--verde-lima);color:var(--verde-bosque);font-size:0.6rem;padding:1px 5px;border-radius:50px;font-weight:700;margin-left:4px;">⭐ Popular</span></div><div class="csel-opt-sub">Protector universal para e-commerce</div></div>
+            <span class="csel-opt-price">$60</span>
+          </div>
+          <div class="csel-option" data-val="Mediano — 20×20×5 cm ($80)" onclick="cselPick(this,'molde','Mediano — 20×20×5 cm · $80')">
+            <div class="csel-opt-body"><div class="csel-opt-title">Mediano — 20×20×5 cm</div><div class="csel-opt-sub">Artesanías, cerámica, frascos medianos</div></div>
+            <span class="csel-opt-price">$80</span>
+          </div>
+          <div class="csel-option" data-val="Rectangular — 10×20×4 cm ($65)" onclick="cselPick(this,'molde','Rectangular — 10×20×4 cm · $65')">
+            <div class="csel-opt-body"><div class="csel-opt-title">Rectangular — 10×20×4 cm</div><div class="csel-opt-sub">Botellas, tubos, artículos alargados</div></div>
+            <span class="csel-opt-price">$65</span>
+          </div>
+          <div class="csel-option" data-val="Grande — 25×25×6 cm ($100)" onclick="cselPick(this,'molde','Grande — 25×25×6 cm · $100')">
+            <div class="csel-opt-body"><div class="csel-opt-title">Grande — 25×25×6 cm</div><div class="csel-opt-sub">Electrónicos, libros, objetos voluminosos</div></div>
+            <span class="csel-opt-price">$100</span>
+          </div>
+          <div class="csel-option" data-val="Extra grueso — 20×20×8 cm ($95)" onclick="cselPick(this,'molde','Extra grueso — 20×20×8 cm · $95')">
+            <div class="csel-opt-body"><div class="csel-opt-title">Extra grueso — 20×20×8 cm</div><div class="csel-opt-sub">Doble protección, piezas muy delicadas</div></div>
+            <span class="csel-opt-price">$95</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <h3>🕳️ 2. Forma del hueco</h3>
+      <p style="font-size:0.82rem;color:#888;margin-bottom:0.7rem;">¿Cómo es la forma de tu producto?</p>
+      <div class="csel-wrapper" style="margin-bottom:1.4rem;">
+        <div class="csel-trigger" id="csel-forma-trigger" onclick="cselToggle('forma')">
+          <span id="csel-forma-label">⬛&nbsp; Cuadrado / Rectangular</span>
+          <span class="csel-arrow">▼</span>
+        </div>
+        <div class="csel-list" id="csel-forma-list">
+          <div class="csel-option csel-selected" data-val="Cuadrado / Rectangular" onclick="cselPick(this,'forma','⬛\u00a0 Cuadrado / Rectangular')">
+            <span class="csel-opt-emoji">⬛</span>
+            <div class="csel-opt-body"><div class="csel-opt-title">Cuadrado / Rectangular</div><div class="csel-opt-sub">Cajas, libros, electrónicos, velas</div></div>
+          </div>
+          <div class="csel-option" data-val="Circular / Cilíndrico" onclick="cselPick(this,'forma','⚫\u00a0 Circular / Cilíndrico')">
+            <span class="csel-opt-emoji">⚫</span>
+            <div class="csel-opt-body"><div class="csel-opt-title">Circular / Cilíndrico</div><div class="csel-opt-sub">Botellas, frascos, tubos, velas redondas</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <h3>📏 3. Tamaño del hueco interior</h3>
+      <p style="font-size:0.82rem;color:#888;margin-bottom:0.7rem;">Elige la cavidad predeterminada más cercana a tu producto:</p>
+      <div class="csel-wrapper" style="margin-bottom:1.4rem;">
+        <div class="csel-trigger amber" id="csel-hueco-trigger" onclick="cselToggle('hueco')">
+          <span id="csel-hueco-label">M — 10×10×4 cm ⭐ Popular</span>
+          <span class="csel-arrow">▼</span>
+        </div>
+        <div class="csel-list amber" id="csel-hueco-list">
+          <div class="csel-option amber" data-val="XS — 5×5×2 cm" onclick="cselPick(this,'hueco','XS — 5×5×2 cm')">
+            <div class="csel-opt-body"><div class="csel-opt-title amber">XS — 5×5×2 cm</div><div class="csel-opt-sub">Anillos, aretes, componentes pequeños</div></div>
+          </div>
+          <div class="csel-option amber" data-val="S — 8×8×3 cm" onclick="cselPick(this,'hueco','S — 8×8×3 cm')">
+            <div class="csel-opt-body"><div class="csel-opt-title amber">S — 8×8×3 cm</div><div class="csel-opt-sub">Perfumes pequeños, frascos de crema</div></div>
+          </div>
+          <div class="csel-option amber csel-selected" data-val="M — 10×10×4 cm" onclick="cselPick(this,'hueco','M — 10×10×4 cm ⭐ Popular')">
+            <div class="csel-opt-body"><div class="csel-opt-title amber">M — 10×10×4 cm <span style="background:#ffe082;color:#7a5800;font-size:0.6rem;padding:1px 5px;border-radius:50px;font-weight:700;margin-left:3px;">⭐ Popular</span></div><div class="csel-opt-sub">Botellas artesanales, velas, artículos medianos</div></div>
+          </div>
+          <div class="csel-option amber" data-val="L — 14×14×5 cm" onclick="cselPick(this,'hueco','L — 14×14×5 cm')">
+            <div class="csel-opt-body"><div class="csel-opt-title amber">L — 14×14×5 cm</div><div class="csel-opt-sub">Tazas, floreros, libros, objetos voluminosos</div></div>
+          </div>
+          <div class="csel-option amber" data-val="XL — 18×18×6 cm" onclick="cselPick(this,'hueco','XL — 18×18×6 cm')">
+            <div class="csel-opt-body"><div class="csel-opt-title amber">XL — 18×18×6 cm</div><div class="csel-opt-sub">Electrónicos grandes, artesanías considerables</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <h3>📋 4. Datos del pedido</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.85rem;margin-bottom:0.85rem;">
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <label class="pf-label">Nombre completo *</label>
+          <input id="ped-nombre" type="text" placeholder="Tu nombre" class="pf-input">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <label class="pf-label">Correo electrónico *</label>
+          <input id="ped-email" type="email" placeholder="tu@correo.com" class="pf-input">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <label class="pf-label">Teléfono / WhatsApp</label>
+          <input id="ped-tel" type="tel" placeholder="+52 000 000 0000" class="pf-input">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0.35rem;">
+          <label class="pf-label">Cantidad de piezas *</label>
+          <input id="ped-cantidad" type="number" min="1" placeholder="Ej: 10" class="pf-input">
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.35rem;margin-bottom:0.85rem;">
+        <label class="pf-label">Dirección de entrega</label>
+        <input id="ped-direccion" type="text" placeholder="Calle, número, ciudad, estado" class="pf-input">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.35rem;">
+        <label class="pf-label">Notas adicionales</label>
+        <textarea id="ped-notas" placeholder="¿Algún requerimiento especial?" class="pf-input" style="height:75px;resize:none;"></textarea>
+      </div>
+    </div>
+
+    <button id="btn-pedido" onclick="enviarPedido()" style="width:100%;margin-top:0.5rem;background:linear-gradient(135deg,#1a3d1f,#2d6a2f);color:#fafef8;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:1rem;border-radius:12px;border:none;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center;gap:0.5rem;box-shadow:0 6px 20px rgba(26,61,31,0.25);" onmouseover="this.style.background='linear-gradient(135deg,#2d6a2f,#4a9e4d)'" onmouseout="this.style.background='linear-gradient(135deg,#1a3d1f,#2d6a2f)'">
+      🛒 Enviar Pedido
+    </button>
+    <div id="ped-confirmacion" style="display:none;margin-top:1rem;background:#e8f5e9;border:1px solid #c8e6c9;border-radius:12px;padding:1rem 1.2rem;font-size:0.88rem;color:#2d6a2f;font-weight:500;text-align:center;">
+      ✅ ¡Pedido enviado! Revisa tu correo — te contactaremos en menos de 24 h.
+    </div>`,
+
+  'personalizar-molde': `
+    <div class="page-badge">📐 Personalización</div>
+    <h1 class="page-h1">Diseña tu Molde a Medida</h1>
+    <div class="page-highlight">
+      <p>Cuéntanos las medidas y especificaciones de tu producto y nosotros fabricamos el protector perfecto. Sin plásticos, 100% <strong>EcoSerrín</strong>.</p>
+    </div>
+
+    <div class="page-section">
+      <h3>📏 Dimensiones del molde</h3>
+      <p style="font-size:0.82rem; color:#666; margin-bottom:1rem;">Indica las medidas exteriores del protector que necesitas (en centímetros):</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; margin-bottom:1.2rem;">
+        <div style="display:flex; flex-direction:column; gap:0.35rem; align-items:center; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:12px; padding:1rem 0.7rem;">
+          <span style="font-size:1.4rem;">↔️</span>
+          <label style="font-size:0.7rem; font-weight:700; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Anchura (cm)</label>
+          <input id="p-ancho" type="number" min="1" max="60" placeholder="Ej: 15" style="font-family:'DM Sans',sans-serif; font-size:1rem; color:var(--verde-bosque); background:#fff; border:1.5px solid rgba(45,106,47,0.2); border-radius:8px; padding:0.6rem; outline:none; width:100%; text-align:center; font-weight:600;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.35rem; align-items:center; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:12px; padding:1rem 0.7rem;">
+          <span style="font-size:1.4rem;">↕️</span>
+          <label style="font-size:0.7rem; font-weight:700; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Largo (cm)</label>
+          <input id="p-largo" type="number" min="1" max="60" placeholder="Ej: 15" style="font-family:'DM Sans',sans-serif; font-size:1rem; color:var(--verde-bosque); background:#fff; border:1.5px solid rgba(45,106,47,0.2); border-radius:8px; padding:0.6rem; outline:none; width:100%; text-align:center; font-weight:600;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.35rem; align-items:center; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:12px; padding:1rem 0.7rem;">
+          <span style="font-size:1.4rem;">📏</span>
+          <label style="font-size:0.7rem; font-weight:700; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Altura (cm)</label>
+          <input id="p-alto" type="number" min="1" max="30" placeholder="Ej: 4" style="font-family:'DM Sans',sans-serif; font-size:1rem; color:var(--verde-bosque); background:#fff; border:1.5px solid rgba(45,106,47,0.2); border-radius:8px; padding:0.6rem; outline:none; width:100%; text-align:center; font-weight:600;">
+        </div>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <h3>⬛ Especificaciones del hueco interior</h3>
+      <p style="font-size:0.82rem; color:#666; margin-bottom:1rem;">El hueco es la cavidad donde irá tu producto. Indícanos sus medidas:</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.8rem; margin-bottom:1rem;">
+        <div style="display:flex; flex-direction:column; gap:0.35rem; align-items:center; background:#fff8e1; border:1.5px solid rgba(229,169,59,0.25); border-radius:12px; padding:1rem 0.7rem;">
+          <label style="font-size:0.7rem; font-weight:700; color:#7a5a00; text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Anchura hueco (cm)</label>
+          <input id="p-h-ancho" type="number" min="1" max="50" placeholder="Ej: 10" style="font-family:'DM Sans',sans-serif; font-size:1rem; color:#5a3d00; background:#fff; border:1.5px solid rgba(229,169,59,0.3); border-radius:8px; padding:0.6rem; outline:none; width:100%; text-align:center; font-weight:600;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.35rem; align-items:center; background:#fff8e1; border:1.5px solid rgba(229,169,59,0.25); border-radius:12px; padding:1rem 0.7rem;">
+          <label style="font-size:0.7rem; font-weight:700; color:#7a5a00; text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Largo hueco (cm)</label>
+          <input id="p-h-largo" type="number" min="1" max="50" placeholder="Ej: 10" style="font-family:'DM Sans',sans-serif; font-size:1rem; color:#5a3d00; background:#fff; border:1.5px solid rgba(229,169,59,0.3); border-radius:8px; padding:0.6rem; outline:none; width:100%; text-align:center; font-weight:600;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.35rem; align-items:center; background:#fff8e1; border:1.5px solid rgba(229,169,59,0.25); border-radius:12px; padding:1rem 0.7rem;">
+          <label style="font-size:0.7rem; font-weight:700; color:#7a5a00; text-transform:uppercase; letter-spacing:0.05em; text-align:center;">Profundidad hueco (cm)</label>
+          <input id="p-h-prof" type="number" min="1" max="25" placeholder="Ej: 3" style="font-family:'DM Sans',sans-serif; font-size:1rem; color:#5a3d00; background:#fff; border:1.5px solid rgba(229,169,59,0.3); border-radius:8px; padding:0.6rem; outline:none; width:100%; text-align:center; font-weight:600;">
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.35rem; margin-bottom:0.85rem;">
+        <label style="font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em;">Forma del hueco</label>
+        <div class="csel-wrapper" style="margin-bottom:0.85rem;">
+          <div class="csel-trigger" id="csel-pforma-trigger" onclick="cselToggle('pforma')">
+            <span id="csel-pforma-label">⬛&nbsp; Cuadrado / Rectangular</span>
+            <span class="csel-arrow">▼</span>
+          </div>
+          <div class="csel-list" id="csel-pforma-list">
+            <div class="csel-option csel-selected" data-val="Cuadrado / Rectangular" onclick="cselPick(this,'pforma','⬛\u00a0 Cuadrado / Rectangular')">
+              <span class="csel-opt-emoji">⬛</span>
+              <div class="csel-opt-body"><div class="csel-opt-title">Cuadrado / Rectangular</div></div>
+            </div>
+            <div class="csel-option" data-val="Circular / Cilíndrico" onclick="cselPick(this,'pforma','⚫\u00a0 Circular / Cilíndrico')">
+              <span class="csel-opt-emoji">⚫</span>
+              <div class="csel-opt-body"><div class="csel-opt-title">Circular / Cilíndrico</div></div>
+            </div>
+            <div class="csel-option" data-val="Forma irregular" onclick="cselPick(this,'pforma','🔷\u00a0 Forma irregular')">
+              <span class="csel-opt-emoji">🔷</span>
+              <div class="csel-opt-body"><div class="csel-opt-title">Forma irregular</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.35rem;">
+        <label style="font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em;">Descripción adicional del hueco</label>
+        <textarea id="p-desc-hueco" placeholder="Describe la forma, textura interior deseada, si el objeto tiene partes salientes, etc." style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--verde-bosque); background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%; height:80px; resize:none;"></textarea>
+      </div>
+    </div>
+
+    <div class="page-section">
+      <h3>📋 Datos de contacto</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; margin-bottom:0.85rem;">
+        <div style="display:flex; flex-direction:column; gap:0.35rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em;">Nombre</label>
+          <input id="pm-nombre" type="text" placeholder="Tu nombre" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--verde-bosque); background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.35rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em;">Correo electrónico</label>
+          <input id="pm-email" type="email" placeholder="tu@correo.com" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--verde-bosque); background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.35rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em;">Teléfono / WhatsApp</label>
+          <input id="pm-tel" type="tel" placeholder="+52 000 000 0000" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--verde-bosque); background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.35rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em;">Cantidad estimada</label>
+          <input id="pm-cantidad" type="number" min="1" placeholder="Ej: 5" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--verde-bosque); background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.35rem;">
+        <label style="font-size:0.72rem; font-weight:600; color:var(--verde-bosque); text-transform:uppercase; letter-spacing:0.05em;">Información adicional</label>
+        <textarea id="pm-notas" placeholder="¿Para qué producto es? ¿Tienes alguna restricción de peso, material o acabado?" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:var(--verde-bosque); background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%; height:85px; resize:none;"></textarea>
+      </div>
+    </div>
+
+    <button id="btn-personalizar" onclick="enviarPersonalizacion()" style="width:100%; margin-top:0.5rem; background:linear-gradient(135deg,#1a3d1f,#2d6a2f); color:#fafef8; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600; padding:1rem; border-radius:12px; border:none; cursor:pointer; transition:all 0.3s; letter-spacing:0.02em; display:flex; align-items:center; justify-content:center; gap:0.5rem; box-shadow:0 6px 20px rgba(26,61,31,0.25);" onmouseover="this.style.background='linear-gradient(135deg,#2d6a2f,#4a9e4d)'" onmouseout="this.style.background='linear-gradient(135deg,#1a3d1f,#2d6a2f)'">
+      📐 Solicitar Personalización
+    </button>
+    <div id="pm-confirmacion" style="display:none; margin-top:1rem; background:#e8f5e9; border:1px solid #c8e6c9; border-radius:12px; padding:1rem 1.2rem; font-size:0.88rem; color:#2d6a2f; font-weight:500; text-align:center;">
+      ✅ ¡Solicitud enviada! Revisaremos tus medidas y te contactaremos para cotizarte sin costo.
+    </div>`,
+
+  'apaseo': `
+    <div class="page-badge">Apaseo el Grande, Gto.</div>
+    <h1 class="page-h1">Nuestras raíces</h1>
+    <div class="page-highlight"><p>EcoSerrín nació en <strong>Apaseo el Grande</strong>, un municipio del Bajío guanajuatense con fuerte tradición industrial, agropecuaria y artesanal.</p></div>
+    <div class="page-section">
+      <h3>Ubicación</h3>
+      <p>Apaseo el Grande se encuentra en el estado de Guanajuato, en el corazón del Bajío mexicano. Limita con municipios como Celaya, Querétaro y San Juan del Río, lo que lo posiciona estratégicamente para distribución regional.</p>
+    </div>
+    <div class="page-section">
+      <h3>Conexión con EcoSerrín</h3>
+      <p>La región cuenta con una tradición carpintera y maderera activa. Las carpinterías y aserraderos locales generan el aserrín que utilizamos como materia prima principal. EcoSerrín es, en esencia, un producto que el municipio produce de principio a fin.</p>
+    </div>
+    <div class="page-section">
+      <h3>Comunidad y proyecto</h3>
+      <div class="page-card"><h4>Proyecto local con impacto regional</h4><p>Al adquirir EcoSerrín apoyas directamente a estudiantes de Apaseo el Grande y a la reducción de residuos industriales en la región del Bajío guanajuatense.</p></div>
+      <div class="page-card"><h4>CBTA No.175</h4><p>La institución educativa donde nació el proyecto se encuentra en este municipio y forma a jóvenes comprometidos con el desarrollo sustentable de su comunidad.</p></div>
+    </div>`,
+
+  'membresia-registro': `
+    <div class="page-badge" style="background:#e8f5e9; color:#2d6a2f;">🌿 Membresía EcoSerrín</div>
+    <h1 class="page-h1">Únete a la comunidad</h1>
+    <div class="page-highlight">
+      <p>Al registrarte como miembro obtienes <strong>envíos gratis, descuentos exclusivos y acceso anticipado</strong> a los nuevos productos EcoSerrín. Además, apoyas directamente a estudiantes del CBTA No.175.</p>
+    </div>
+    <div class="page-section">
+      <h3>🎁 Beneficios de ser miembro</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-bottom:1.2rem;">
+        <div class="page-card" style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="font-size:1.2rem;">🚚</span><div><strong>Envíos gratis</strong><p>En toda Guanajuato, sin mínimo de compra.</p></div></div>
+        <div class="page-card" style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="font-size:1.2rem;">🏷️</span><div><strong>Descuentos</strong><p>10–15% en todos tus pedidos como socio.</p></div></div>
+        <div class="page-card" style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="font-size:1.2rem;">🔔</span><div><strong>Acceso anticipado</strong><p>Primero en conocer nuevos prototipos.</p></div></div>
+        <div class="page-card" style="display:flex; gap:0.5rem; align-items:flex-start;"><span style="font-size:1.2rem;">🌱</span><div><strong>Impacto real</strong><p>Tu membresía financia el proyecto estudiantil.</p></div></div>
+      </div>
+    </div>
+    <div class="page-section">
+      <h3>📋 Regístrate</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-bottom:0.8rem;">
+        <div style="display:flex; flex-direction:column; gap:0.3rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:#1a3d1f; text-transform:uppercase; letter-spacing:0.05em;">Nombre completo</label>
+          <input id="mem-nombre" type="text" placeholder="Tu nombre" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:#1a3d1f; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.3rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:#1a3d1f; text-transform:uppercase; letter-spacing:0.05em;">Correo electrónico</label>
+          <input id="mem-email" type="email" placeholder="tu@correo.com" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:#1a3d1f; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.3rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:#1a3d1f; text-transform:uppercase; letter-spacing:0.05em;">Teléfono / WhatsApp</label>
+          <input id="mem-tel" type="tel" placeholder="+52 000 000 0000" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:#1a3d1f; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.3rem;">
+          <label style="font-size:0.72rem; font-weight:600; color:#1a3d1f; text-transform:uppercase; letter-spacing:0.05em;">Ciudad / Municipio</label>
+          <input id="mem-ciudad" type="text" placeholder="Ej: Apaseo el Grande" style="font-family:'DM Sans',sans-serif; font-size:0.9rem; color:#1a3d1f; background:#f4f8f4; border:1.5px solid rgba(45,106,47,0.15); border-radius:10px; padding:0.75rem 0.9rem; outline:none; width:100%;">
+        </div>
+      </div>
+    </div>
+    <button onclick="submitMembresia()" style="width:100%; background:linear-gradient(135deg,#1a3d1f,#2d6a2f); color:#fafef8; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:600; padding:1rem; border-radius:12px; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:0.5rem; box-shadow:0 6px 20px rgba(26,61,31,0.25);" onmouseover="this.style.background='linear-gradient(135deg,#2d6a2f,#4a9e4d)'" onmouseout="this.style.background='linear-gradient(135deg,#1a3d1f,#2d6a2f)'">
+      🌿 Unirme a EcoSerrín
+    </button>
+    <div id="mem-ok" style="display:none; margin-top:1rem; background:#e8f5e9; border:1px solid #c8e6c9; border-radius:12px; padding:1rem 1.2rem; font-size:0.88rem; color:#2d6a2f; font-weight:500; text-align:center;">
+      🎉 ¡Bienvenido/a! Te contactaremos en breve con los detalles de tu membresía.
+    </div>`
+};
+
+function submitMembresia() {
+  const nombre = document.getElementById('mem-nombre')?.value.trim();
+  const email  = document.getElementById('mem-email')?.value.trim();
+  if (!nombre || !email) { alert('Por favor completa nombre y correo.'); return; }
+  const tel    = document.getElementById('mem-tel')?.value || '';
+  const ciudad = document.getElementById('mem-ciudad')?.value || '';
+  const subject = encodeURIComponent(`Nueva Membresía EcoSerrín — ${nombre}`);
+  const body = encodeURIComponent(`Hola,\n\nMe gustaría unirme a la membresía EcoSerrín.\n\nNombre: ${nombre}\nCorreo: ${email}\nTeléfono: ${tel}\nCiudad: ${ciudad}`);
+  window.location.href = `mailto:eco.novaserrin@gmail.com?subject=${subject}&body=${body}`;
+  document.getElementById('mem-ok').style.display = 'block';
+}
+
+// ── HELPERS DE SELECTORES VISUALES ──
+function pedSel(el, group) {
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(i => i.classList.remove('psel-active'));
+  el.classList.add('psel-active');
+}
+function pedSelForma(el, group) {
+  document.querySelectorAll(`[data-group="${group}"]`).forEach(i => i.classList.remove('psel-forma-active'));
+  el.classList.add('psel-forma-active');
+}
+
+async function enviarPedido() {
+  const nombre   = document.getElementById('ped-nombre')?.value.trim();
+  const email    = document.getElementById('ped-email')?.value.trim();
+  const cantidad = document.getElementById('ped-cantidad')?.value.trim();
+  if (!nombre || !email || !cantidad) { alert('Por favor completa nombre, correo y cantidad.'); return; }
+
+  const molde    = document.querySelector('#csel-molde-list .csel-selected')?.dataset.val || 'No seleccionado';
+  const forma    = document.querySelector('#csel-forma-list .csel-selected')?.dataset.val || 'No seleccionado';
+  const hueco    = document.querySelector('#csel-hueco-list .csel-selected')?.dataset.val || 'No seleccionado';
+  const tel      = document.getElementById('ped-tel')?.value || '';
+  const dir      = document.getElementById('ped-direccion')?.value || '';
+  const notas    = document.getElementById('ped-notas')?.value || '';
+
+  const btn = document.getElementById('btn-pedido');
+  btn.textContent = 'Enviando…'; btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/mjgzqgpd', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'PEDIDO ESTÁNDAR',
+        nombre, email, telefono: tel,
+        molde_tamaño: molde,
+        forma_hueco: forma,
+        tamaño_hueco: hueco,
+        cantidad: cantidad + ' piezas',
+        direccion: dir || 'No indicada',
+        notas: notas || 'Ninguna'
+      })
+    });
+    if (res.ok) {
+      btn.style.display = 'none';
+      document.getElementById('ped-confirmacion').style.display = 'block';
+    } else {
+      alert('Hubo un problema al enviar. Por favor escríbenos a eco.novaserrin@gmail.com');
+      btn.textContent = '🛒 Enviar Pedido'; btn.disabled = false;
+    }
+  } catch(e) {
+    alert('Sin conexión. Por favor escríbenos a eco.novaserrin@gmail.com');
+    btn.textContent = '🛒 Enviar Pedido'; btn.disabled = false;
+  }
+}
+
+async function enviarPersonalizacion() {
+  const nombre = document.getElementById('pm-nombre')?.value.trim();
+  const email  = document.getElementById('pm-email')?.value.trim();
+  if (!nombre || !email) { alert('Por favor llena al menos tu nombre y correo.'); return; }
+
+  const pforma = document.querySelector('#csel-pforma-list .csel-selected')?.dataset.val
+               || 'No seleccionado';
+
+  const btn = document.getElementById('btn-personalizar');
+  if (btn) { btn.textContent = 'Enviando…'; btn.disabled = true; }
+
+  try {
+    const res = await fetch('https://formspree.io/f/mjgzqgpd', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        tipo: 'MOLDE PERSONALIZADO',
+        nombre, email,
+        telefono: document.getElementById('pm-tel')?.value || '',
+        cantidad: (document.getElementById('pm-cantidad')?.value || '?') + ' piezas',
+        dim_molde: `${document.getElementById('p-ancho')?.value||'?'} × ${document.getElementById('p-largo')?.value||'?'} × ${document.getElementById('p-alto')?.value||'?'} cm`,
+        hueco: `${document.getElementById('p-h-ancho')?.value||'?'} × ${document.getElementById('p-h-largo')?.value||'?'} × ${document.getElementById('p-h-prof')?.value||'?'} cm`,
+        forma_hueco: pforma,
+        descripcion_hueco: document.getElementById('p-desc-hueco')?.value || '',
+        notas: document.getElementById('pm-notas')?.value || ''
+      })
+    });
+    if (res.ok) {
+      if (btn) btn.style.display = 'none';
+      document.getElementById('pm-confirmacion').style.display = 'block';
+    } else {
+      alert('Hubo un problema. Por favor escríbenos a eco.novaserrin@gmail.com');
+      if (btn) { btn.textContent = '📐 Solicitar Cotización'; btn.disabled = false; }
+    }
+  } catch(e) {
+    alert('Sin conexión. Por favor escríbenos a eco.novaserrin@gmail.com');
+    if (btn) { btn.textContent = '📐 Solicitar Cotización'; btn.disabled = false; }
+  }
+}
+
+function openPage(id) {
+  const content = pages[id];
+  if (!content) return;
+  document.getElementById('page-content').innerHTML = content;
+  document.getElementById('page-overlay').style.display = 'block';
+  const panel = document.getElementById('page-panel');
+  panel.style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => { panel.style.transform = 'translateX(0)'; });
+}
+
+// ── CUSTOM SELECT DROPDOWN ──
+function cselToggle(id) {
+  const trigger = document.getElementById('csel-' + id + '-trigger');
+  const list    = document.getElementById('csel-' + id + '-list');
+  if (!trigger || !list) return;
+  const isOpen = list.classList.contains('open');
+  // Cerrar todos los demás
+  document.querySelectorAll('.csel-list.open').forEach(l => l.classList.remove('open'));
+  document.querySelectorAll('.csel-trigger.open').forEach(t => t.classList.remove('open'));
+  if (!isOpen) {
+    list.classList.add('open');
+    trigger.classList.add('open');
+  }
+}
+
+function cselPick(el, id, label) {
+  const list    = document.getElementById('csel-' + id + '-list');
+  const trigger = document.getElementById('csel-' + id + '-trigger');
+  const labelEl = document.getElementById('csel-' + id + '-label');
+  if (labelEl) labelEl.textContent = label;
+  list.querySelectorAll('.csel-option').forEach(o => o.classList.remove('csel-selected'));
+  el.classList.add('csel-selected');
+  list.classList.remove('open');
+  if (trigger) trigger.classList.remove('open');
+}
+
+// Cerrar al click fuera
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.csel-wrapper')) {
+    document.querySelectorAll('.csel-list.open').forEach(l => l.classList.remove('open'));
+    document.querySelectorAll('.csel-trigger.open').forEach(t => t.classList.remove('open'));
+  }
+});
+
+function closePage(e) {
+  if (e && e.target !== document.getElementById('page-overlay')) return;
+  const panel = document.getElementById('page-panel');
+  panel.style.transform = 'translateX(100%)';
+  document.body.style.overflow = '';
+  setTimeout(() => {
+    panel.style.display = 'none';
+    document.getElementById('page-overlay').style.display = 'none';
+  }, 380);
+}
+</script>
+
+<!-- ══════════════════════════════════════════════
+     CHATBOT ECOSERRÍN
+══════════════════════════════════════════════ -->
+
+<!-- Botón flotante -->
+<button id="chat-fab" onclick="toggleChat()" aria-label="Abrir chat" style="
+  position:fixed; bottom:1.6rem; right:1.6rem; z-index:7000;
+  width:58px; height:58px; border-radius:50%; border:none; cursor:pointer;
+  background:linear-gradient(135deg,#2d6a2f,#8bc34a);
+  box-shadow:0 6px 24px rgba(45,106,47,0.45);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.55rem; transition:transform 0.25s, box-shadow 0.25s;
+" onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 10px 32px rgba(45,106,47,0.55)'"
+   onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 6px 24px rgba(45,106,47,0.45)'">
+  <span id="chat-fab-icon">
+    <img src="imagenes/img14.png" alt="EcoSerrín logo" style="width: 40px; height: 45px; object-fit:cover; border-radius:0px;">
+  </span>
+</button>
+
+<!-- Burbuja de bienvenida -->
+<div id="chat-bubble" style="
+  position:fixed; bottom:5.4rem; right:1.6rem; z-index:6999;
+  background:#fff; border-radius:14px 14px 4px 14px;
+  padding:0.65rem 1rem; font-family:'DM Sans',sans-serif;
+  font-size:0.82rem; color:#1a3d1f; font-weight:500;
+  box-shadow:0 4px 20px rgba(0,0,0,0.13);
+  border:1px solid #c8e6c9; max-width:200px; line-height:1.4;
+  animation: bubblePop 0.4s ease both;
+">¿Tienes dudas sobre EcoSerrín? ¡Pregúntame!</div>
+
+<!-- Ventana del chat -->
+<div id="chat-window" style="
+  display:none; position:fixed; bottom:5.2rem; right:1.6rem; z-index:7000;
+  width:min(380px, calc(100vw - 2rem)); height:520px;
+  background:#fff; border-radius:20px;
+  box-shadow:0 16px 60px rgba(0,0,0,0.18);
+  font-family:'DM Sans',sans-serif;
+  display:none; flex-direction:column; overflow:hidden;
+  border:1px solid #c8e6c9;
+  transform:translateY(16px); opacity:0;
+  transition:transform 0.3s cubic-bezier(.4,0,.2,1), opacity 0.3s ease;
+">
+  <!-- Header -->
+  <div style="
+    background:linear-gradient(135deg,#1a3d1f,#2d6a2f);
+    padding:1rem 1.2rem; display:flex; align-items:center;
+    justify-content:space-between; flex-shrink:0;
+  ">
+    <div style="display:flex; align-items:center; gap:0.7rem;">
+      <div style="
+        width:36px; height:36px; border-radius:50%;
+        background:rgba(139,195,74,0.25); border:2px solid #8bc34a;
+        display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+      ">
+        <img src="imagenes/img14.png" alt="EcoSerrín logo" style="width: 22px; height: 22px; object-fit:cover; border-radius:50%;">
+      </div>
+      <div>
+        <div style="color:#fff; font-weight:700; font-size:0.92rem; line-height:1.1;">Asistente EcoSerrín</div>
+        <div style="color:#8bc34a; font-size:0.7rem; display:flex; align-items:center; gap:0.3rem;">
+          <span style="width:6px;height:6px;border-radius:50%;background:#8bc34a;display:inline-block;"></span>En línea
+        </div>
+      </div>
+    </div>
+    <button onclick="toggleChat()" style="
+      border:none; background:rgba(255,255,255,0.12); color:#fff;
+      border-radius:50%; width:30px; height:30px; cursor:pointer;
+      font-size:1rem; display:flex; align-items:center; justify-content:center;
+      transition:background 0.2s;
+    " onmouseover="this.style.background='rgba(255,255,255,0.22)'"
+       onmouseout="this.style.background='rgba(255,255,255,0.12)'">✕</button>
+  </div>
+
+  <!-- Mensajes -->
+  <div id="chat-messages" style="
+    flex:1; overflow-y:auto; padding:1rem 1rem 0.5rem;
+    display:flex; flex-direction:column; gap:0.7rem;
+    background:#f9fdf6;
+  "></div>
+
+  <!-- Sugerencias rápidas -->
+  <div id="chat-suggestions" style="
+    padding:0.5rem 0.8rem; display:flex; flex-wrap:wrap;
+    gap:0.4rem; background:#f9fdf6; flex-shrink:0;
+  "></div>
+
+  <!-- Input -->
+  <div style="
+    padding:0.7rem 0.8rem; background:#fff;
+    border-top:1px solid #e8f5e9; display:flex; gap:0.5rem;
+    align-items:center; flex-shrink:0;
+  ">
+    <input id="chat-input" type="text" placeholder="Escribe tu pregunta…" style="
+      flex:1; border:1.5px solid #c8e6c9; border-radius:50px;
+      padding:0.55rem 1rem; font-family:'DM Sans',sans-serif;
+      font-size:0.86rem; color:#1a3d1f; outline:none;
+      background:#f4f8f4; transition:border-color 0.2s;
+    " onkeydown="if(event.key==='Enter')sendChat()"
+       onfocus="this.style.borderColor='#4a9e4d'"
+       onblur="this.style.borderColor='#c8e6c9'">
+    <button onclick="sendChat()" style="
+      width:38px; height:38px; border-radius:50%; border:none;
+      background:linear-gradient(135deg,#2d6a2f,#8bc34a);
+      color:#fff; cursor:pointer; font-size:1.05rem;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0; transition:transform 0.2s;
+    " onmouseover="this.style.transform='scale(1.1)'"
+       onmouseout="this.style.transform='scale(1)'">➤</button>
+  </div>
+</div>
+
+<style>
+@keyframes bubblePop { from{opacity:0;transform:scale(0.8) translateY(6px)} to{opacity:1;transform:scale(1) translateY(0)} }
+.chat-msg { display:flex; gap:0.5rem; align-items:flex-end; }
+.chat-msg.user { flex-direction:row-reverse; }
+.chat-bubble-msg {
+  max-width:82%; padding:0.6rem 0.9rem; border-radius:16px;
+  font-size:0.84rem; line-height:1.55;
+}
+.chat-msg.bot .chat-bubble-msg {
+  background:#fff; color:#1a3d1f;
+  border:1px solid #d8eeda; border-bottom-left-radius:4px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.06);
+}
+.chat-msg.user .chat-bubble-msg {
+  background:linear-gradient(135deg,#2d6a2f,#4a9e4d);
+  color:#fff; border-bottom-right-radius:4px;
+}
+.chat-avatar {
+  width:26px; height:26px; border-radius:50%; font-size:0.85rem;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.chat-msg.bot .chat-avatar { background:#e8f5e9; }
+.chat-msg.user .chat-avatar { background:#c8e6c9; }
+.chat-typing { display:flex; gap:4px; padding:0.6rem 0.9rem; }
+.chat-typing span {
+  width:7px; height:7px; border-radius:50%; background:#8bc34a;
+  animation: typingDot 1.2s infinite ease-in-out;
+}
+.chat-typing span:nth-child(2){animation-delay:0.2s}
+.chat-typing span:nth-child(3){animation-delay:0.4s}
+@keyframes typingDot { 0%,60%,100%{transform:translateY(0);opacity:0.4} 30%{transform:translateY(-5px);opacity:1} }
+.chat-sugg-btn {
+  background:#fff; border:1px solid #b5d8b8; color:#1a3d1f;
+  border-radius:50px; padding:0.3rem 0.75rem; font-size:0.75rem;
+  font-family:'DM Sans',sans-serif; cursor:pointer; transition:all 0.2s;
+  white-space:nowrap;
+}
+.chat-sugg-btn:hover { background:#e8f5e9; border-color:#4a9e4d; }
+</style>
+
+<script>
+// ══════════════════════
+// BASE DE CONOCIMIENTO
+// ══════════════════════
+const KB = [
+  {
+    keys:['qué es','que es','ecoserrin','ecoserín','producto','protector','embalaje','empaque','para qué sirve','para que sirve'],
+    ans:`**¿Qué es EcoSerrín?**\n\nEcoSerrín es un **protector de embalaje 100% biodegradable** fabricado con aserrín industrial reciclado y fécula de maíz como aglutinante natural. Fue desarrollado por estudiantes del CBTA No.175 en Apaseo el Grande, Guanajuato.\n\n**¿Para qué sirve?**\nProtege objetos frágiles durante su transporte y almacenamiento, siendo una alternativa ecológica al unicel (poliestireno) y al plástico burbuja.\n\n**Características principales:**\n• Fabricado con residuos de carpinterías locales\n• Aglutinante natural: fécula de maíz\n• Se biodegrada en tan solo 10 días en tierra húmeda\n• Sin plásticos, sin tóxicos\n• Hecho a mano en Apaseo el Grande, Guanajuato`
+  },
+  {
+    keys:['medidas','dimensiones','tamaño','tamanio','alto','ancho','largo','cm','centimetros','tallas','tamaños disponibles'],
+    ans:`**Tamaños disponibles del protector EcoSerrín:**\n\n**Moldes estándar (medidas externas):**\n• Chico — 10×10×3 cm · $45 por pieza\n• Estándar — 15×15×4 cm · $60 ⭐ el más solicitado\n• Mediano — 20×20×5 cm · $80\n• Rectangular — 10×20×4 cm · $65\n• Grande — 25×25×6 cm · $100\n• Extra grueso — 20×20×8 cm · $95\n\n**Tamaños de hueco interior:**\n• XS — 5×5×2 cm (joyas, aretes, componentes pequeños)\n• S — 8×8×3 cm (perfumes, frascos pequeños)\n• M — 10×10×4 cm ⭐ el más popular\n• L — 14×14×5 cm (tazas, floreros, libros)\n• XL — 18×18×6 cm (electrónicos grandes)\n\n**Formas de hueco disponibles:** cuadrada/rectangular y circular/cilíndrica.\nTambién ofrecemos **moldes completamente personalizados** a tus medidas exactas.`
+  },
+  {
+    keys:['precio','costo','cuanto cuesta','cuánto cuesta','valor','pesos','cuánto vale','cuanto vale','cuánto cobran'],
+    ans:`**Precios EcoSerrín (por pieza):**\n\n| Tamaño | Medidas externas | Precio |\n|---|---|---|\n| Chico | 10×10×3 cm | $45 MXN |\n| Estándar ⭐ | 15×15×4 cm | $60 MXN |\n| Rectangular | 10×20×4 cm | $65 MXN |\n| Mediano | 20×20×5 cm | $80 MXN |\n| Extra grueso | 20×20×8 cm | $95 MXN |\n| Grande | 25×25×6 cm | $100 MXN |\n\n**Datos de producción:**\n• Costo de fabricación por pieza: ~$22.67 MXN\n• Ganancia neta por pieza: ~$17.33 MXN\n• Punto de equilibrio: 193 piezas vendidas\n\n**Descuentos disponibles:**\n• Pedidos mayores a 50 piezas → precio preferencial\n• Miembros EcoSerrín → descuento exclusivo adicional\n\nPara cotizar un volumen específico escríbenos a eco.novaserrin@gmail.com`
+  },
+  {
+    keys:['ingredientes','materiales','materia prima','composicion','composición','de qué está','de que esta','hecho de','fabricado con','qué contiene'],
+    ans:`**Materiales y composición de EcoSerrín:**\n\n**Ingredientes por pieza estándar (15×15×4 cm):**\n• 200 g de aserrín industrial — proveniente de carpinterías y aserraderos locales de Apaseo el Grande\n• 300 g de fécula de maíz (Maicena) — actúa como aglutinante 100% natural\n• 650 ml de agua — para homogeneizar la mezcla\n• Papel encerado — facilita el desmolde\n\n**¿Por qué estos materiales?**\nEl aserrín es un residuo industrial que antes se desechaba sin aprovechamiento. La fécula de maíz es un aglutinante vegetal biodegradable que, al hidratarse y secarse, une firmemente las partículas de aserrín.\n\n**Lo que NO contiene:**\n❌ Plásticos · ❌ Pegamentos sintéticos · ❌ Colorantes · ❌ Toxinas`
+  },
+  {
+    keys:['proceso','elaboracion','elaboración','como se hace','cómo se hace','fabricacion','pasos','etapas','produccion','cómo lo hacen'],
+    ans:`**Proceso de elaboración de EcoSerrín (4 etapas):**\n\n**Etapa 1 — Recolección y preparación (~30 min)**\nSe obtiene aserrín limpio de carpinterías y aserraderos. Se tamiza para lograr textura uniforme y se seca al sol para reducir humedad inicial.\n\n**Etapa 2 — Mezclado y moldeado (~20 min por pieza)**\nSe mezclan 200g aserrín + 300g fécula de maíz + 650ml agua hasta obtener una pasta homogénea. Se vierte en moldes y se compacta manualmente eliminando burbujas de aire.\n\n**Etapa 3 — Secado (~14 horas en total)**\n• 12 horas de secado natural al sol\n• 2 horas adicionales en horno a exactamente 70°C\nEste proceso elimina la humedad residual y otorga la rigidez necesaria para proteger objetos frágiles.\n\n**Etapa 4 — Acabado y control de calidad (~15 min)**\nSe lija con lija #120 (desbaste) y #320 (acabado fino), se revisa la resistencia, se aplica etiqueta EcoSerrín y se sella.\n\n**Tiempo total por lote:** aprox. 14–15 horas`
+  },
+  {
+    keys:['biodegradable','biodegrada','se degrada','contamina','ambiente','ambiental','ecologico','ecológico','sustentable','naturaleza','impacto ambiental','cuánto tarda en degradarse'],
+    ans:`**Impacto ambiental y biodegradabilidad de EcoSerrín:**\n\n**¿Cuánto tarda en degradarse?**\nEn pruebas realizadas por el equipo, el material colocado en tierra húmeda se **biodegradó completamente en 10 días**, dejando únicamente residuos orgánicos de aserrín que se reintegran al suelo.\n\n**Comparativa con materiales convencionales:**\n• Unicel (poliestireno): 500+ años para degradarse\n• Plástico burbuja: 400–1,000 años\n• EcoSerrín: **10 días** ✅\n\n**Economía circular en acción:**\nCada kilogramo de aserrín reutilizado es un kilogramo menos de residuo industrial. El proceso transforma un desecho en un producto útil y rentable, demostrando que la producción sostenible es posible desde nivel escolar.\n\n**Al terminar su vida útil:**\nPuede triturarse y reutilizarse como materia prima para nuevas piezas, o usarse directamente como composta orgánica.`
+  },
+  {
+    keys:['resistencia','resistente','aguanta','protege','fragil','frágil','golpes','impacto','absorbe','durabilidad','durable','cuánto aguanta'],
+    ans:`**Resistencia y capacidad de protección:**\n\n**Pruebas realizadas con:**\n• Frascos de perfume de vidrio\n• Vasos y copas de cristal\n• Velas decorativas\n• Componentes electrónicos pequeños\n\n**Resultados obtenidos:**\n✅ Mantuvo su estructura sin deformaciones visibles\n✅ Sujetó firmemente los objetos en la cavidad interior\n✅ Redujo significativamente el movimiento dentro del empaque\n✅ Absorbió impactos gracias a su estructura porosa natural\n\n**Limitaciones:**\n• Peso máximo recomendado: 5 kg por pieza\n• Resistencia a humedad: limitada (ver apartado de humedad)\n• No recomendado para objetos con aristas muy filosas\n\n**Ideal para:** productos frágiles de e-commerce, artesanías, cosméticos, cerámica y electrónicos ligeros.`
+  },
+  {
+    keys:['humedad','mojado','agua','lluvia','moja','hidrofugo','resistencia al agua'],
+    ans:`**Resistencia a la humedad:**\n\nEsta es una de las áreas de mejora identificadas en el proyecto EcoSerrín.\n\n**¿Qué pasa con la humedad?**\nAl estar fabricado con materiales naturales (aserrín + fécula), el protector absorbe agua progresivamente, lo que reduce su rigidez si hay exposición prolongada a humedad directa.\n\n**Recomendaciones para protegerlo:**\n1. Usar en empaques sellados con cinta o bolsa de polietileno\n2. Envolver el protector en papel kraft antes de colocarlo en la caja\n3. Agregar un pequeño desecante al paquete en envíos de zonas húmedas\n4. Evitar almacenarlo en áreas con humedad ambiental alta\n\n**Contexto:** Para la mayoría de envíos de e-commerce en caja de cartón sellada, la humedad no representa un problema significativo ya que el cartón actúa como barrera.`
+  },
+  {
+    keys:['punto de equilibrio','equilibrio','recuperar','inversion','inversión','rentable','rentabilidad','ganancia','cuántas piezas vender'],
+    ans:`**Análisis financiero del proyecto EcoSerrín:**\n\n**Inversión total inicial:** $3,346.71 MXN\n\n**Estructura de costos por pieza:**\n• Aserrín: ~$2.00 MXN\n• Fécula de maíz (Maicena): ~$8.00 MXN\n• Agua + papel encerado: ~$1.50 MXN\n• Mano de obra y herramientas: ~$11.17 MXN\n• **Total costo por pieza: $22.67 MXN**\n\n**Rentabilidad:**\n• Precio de venta: $60 MXN\n• Ganancia por pieza: $17.33 MXN\n• Margen de utilidad: 43.3%\n\n**Punto de equilibrio:**\n$3,346.71 ÷ $17.33 = **~193 piezas** para recuperar la inversión total\n\n**Proyección:** A partir de la pieza 194, el proyecto genera ganancia neta sostenida. Con pedidos de 50+ piezas el precio puede ajustarse para mayor competitividad.`
+  },
+  {
+    keys:['quienes','equipo','integrantes','estudiantes','alumnos','autores','hicieron','crearon','fundadores','miembros','nombre del equipo'],
+    ans:`**Equipo EcoSerrín — CBTA No.175, Apaseo el Grande, Guanajuato:**\n\n**Integrantes del proyecto:**\n• Campos Jiménez Andrés\n• Díaz Sarabia Edgar Everardo\n• Hernández Carreño Nataly Jimena\n• Hernández Lara Lisset\n• Ochoa Piña Ricardo Gael\n\n**Asesores académicos:**\n• Dr. Jaime Regalado Gallegos — Asesor titular (proceso técnico y pruebas de resistencia)\n• Ing. Luis Ignacio Ramos Arredondo — Asesor técnico de producción\n• Dr. Alejandro Alavés Ramírez — Asesor de presentación y estilo\n\n**Institución:** Centro de Bachillerato Tecnológico Agropecuario No.175, Apaseo el Grande, Guanajuato. Proyecto desarrollado en el marco de educación tecnológica productiva de la DGETA.`
+  },
+  {
+    keys:['asesor','regalado','jaime','doctor','dr','ing ramos','alavés','alaves','quien los asesora'],
+    ans:`**Asesores del proyecto EcoSerrín:**\n\n**Dr. Jaime Regalado Gallegos — Asesor titular**\nResponsable de guiar el desarrollo técnico completo: definición de proporciones de la mezcla (aserrín/fécula/agua), diseño de las etapas de fabricación y supervisión de las pruebas de resistencia e impacto. Su visión es que la educación tecnológica puede resolver problemas reales de la comunidad.\n\n**Ing. Luis Ignacio Ramos Arredondo — Asesor técnico**\nOrientó el proceso productivo, la selección de materiales y la optimización del proceso de secado y acabado.\n\n**Dr. Alejandro Alavés Ramírez — Asesor de estilo**\nSupervisó la presentación del proyecto, la imagen del producto y la comunicación hacia el mercado.\n\nLos tres pertenecen al cuerpo docente del **CBTA No.175, Apaseo el Grande, Guanajuato**.`
+  },
+  {
+    keys:['cbta','175','escuela','colegio','bachillerato','institucion','institución','cuántos años tiene','cuando se fundó','historia del cbta','qué es el cbta'],
+    ans:`**CBTA No.175 — Centro de Bachillerato Tecnológico Agropecuario:**\n\n**¿Qué es?**\nInstitución de educación media superior tecnológica ubicada en Apaseo el Grande, Guanajuato. Forma parte de la Dirección General de Educación Tecnológica Agropecuaria (DGETA) de la SEP.\n\n**Enfoque educativo:**\nCombina el bachillerato general con formación técnica en ciencias agropecuarias, biológicas y desarrollo de proyectos productivos. Sus estudiantes aprenden tanto en aula como aplicando conocimiento directamente en proyectos reales como EcoSerrín.\n\n**Proyecto EcoSerrín en el CBTA:**\nEcoSerrín es un ejemplo del modelo educativo del plantel: identificar un problema real (residuos de aserrín), aplicar conocimiento técnico (formulación de materiales) y crear una solución con impacto económico y ambiental.\n\n**Ubicación:** Apaseo el Grande, Guanajuato, México — región del Bajío.\n\nNota: Para datos precisos sobre el año de fundación o número de alumnos, te recomendamos consultar directamente a la institución.`
+  },
+  {
+    keys:['apaseo','guanajuato','donde','ubicacion','ubicación','lugar','region','región','bajio','bajío','municipio','dónde están'],
+    ans:`**EcoSerrín es de Apaseo el Grande, Guanajuato:**\n\n**Sobre el municipio:**\nApaseo el Grande es un municipio del estado de Guanajuato, localizado en el corazón del Bajío mexicano. Limita con Celaya, San Juan del Río (Querétaro) y Comonfort, lo que le da una posición estratégica para distribución regional.\n\n**¿Por qué Apaseo el Grande?**\nEl municipio tiene una tradición carpintera y maderera activa. Las carpinterías y aserraderos locales generan grandes cantidades de aserrín que antes se desechaban. EcoSerrín aprovecha ese residuo como materia prima, cerrando el ciclo productivo dentro del mismo municipio.\n\n**Impacto local:**\n• Reduce residuos industriales en la región\n• Genera un producto con valor económico\n• Demuestra el potencial emprendedor del CBTA No.175\n• Apoya la economía circular en el Bajío guanajuatense\n\nAl comprar EcoSerrín apoyas directamente a estudiantes de Apaseo el Grande.`
+  },
+  {
+    keys:['competidores','competencia','vs','unicel','plastico','plástico','burbuja','carton','cartón','diferencia','ventaja','mejor que'],
+    ans:`**EcoSerrín vs materiales de embalaje convencionales:**\n\n| Característica | EcoSerrín | Unicel | Plástico burbuja |\n|---|---|---|---|\n| Biodegradable | ✅ 10 días | ❌ 500+ años | ❌ 400+ años |\n| Material reciclado | ✅ 100% | ❌ Petroquímico | ❌ Petroquímico |\n| Sin tóxicos | ✅ Sí | ⚠️ Libera estireno | ⚠️ Microplásticos |\n| Protección básica | ✅ Buena | ✅ Buena | ✅ Buena |\n| Costo materia prima | ✅ Muy bajo | ⚠️ Medio | ⚠️ Medio |\n| Personalizable | ✅ Sí | ❌ Limitado | ❌ No |\n\n**Ventaja diferencial de EcoSerrín:**\nEs el único material de embalaje en el mercado local que combina biodegradabilidad real, bajo costo y origen 100% en residuos reciclados, fabricado artesanalmente en Guanajuato.`
+  },
+  {
+    keys:['envio','envío','entrega','llega','shipping','domicilio','tiempo de entrega','cuánto tarda en llegar'],
+    ans:`**Política de envíos EcoSerrín:**\n\n**Tiempos de entrega:**\n• Apaseo el Grande y municipios cercanos → 1–2 días hábiles\n• Estado de Guanajuato → 3–5 días hábiles\n• Resto de la República Mexicana → 5–7 días hábiles (paquetería)\n\n**Costos de envío:**\n• Miembros EcoSerrín → envíos gratis en Guanajuato ✅\n• No miembros en Guanajuato → se calcula según distancia\n• Resto del país → se cotiza al confirmar el pedido\n\n**Detalle especial:**\nTodos nuestros envíos se empacan con protectores EcoSerrín, por lo que al recibir tu pedido también estás recibiendo una muestra real del producto en acción.\n\n**Procesamos pedidos:** lunes a viernes en horario escolar.\n**Confirmación:** recibirás un correo de confirmación al validar tu pedido.`
+  },
+  {
+    keys:['membresia','membresía','socio','descuento','beneficios','ventajas','unirse','suscripcion','cómo ser miembro'],
+    ans:`**Membresía EcoSerrín — Beneficios completos:**\n\n**¿Qué incluye ser miembro?**\n\n🚚 **Envíos gratis** en toda la región de Guanajuato, sin mínimo de compra\n\n🏷️ **Descuento exclusivo** del 10–15% en todos tus pedidos como socio\n\n🔔 **Acceso anticipado** a nuevos prototipos y la línea de moldes adaptables 2026 antes que el público general\n\n🌱 **Impacto real** — tu membresía financia directamente el proyecto estudiantil del CBTA No.175\n\n**¿Cómo unirse?**\nVe a la sección **Membresía** de esta página y presiona "Únete ahora", o escríbenos a eco.novaserrin@gmail.com con el asunto "Membresía".\n\n**Costo de membresía:** actualmente sin costo, como parte del lanzamiento del proyecto.`
+  },
+  {
+    keys:['contacto','contactar','correo','email','hablar','escribir','comunicar','whatsapp','telefono','cómo contactar'],
+    ans:`**Canales de contacto EcoSerrín:**\n\n📧 **Correo electrónico:** eco.novaserrin@gmail.com\n📍 **Ubicación:** CBTA No.175, Apaseo el Grande, Guanajuato, México\n🕐 **Horario de atención:** lunes a viernes en horario escolar\n⏱️ **Tiempo de respuesta:** menos de 24 horas hábiles\n\n**¿Para qué puedes contactarnos?**\n• Hacer un pedido o cotización\n• Solicitar un molde personalizado\n• Preguntas técnicas sobre el producto\n• Unirte a la membresía\n• Alianzas comerciales o distribución\n• Visitar el taller (con cita previa)\n\nTambién puedes usar el **formulario de contacto** en la sección "Contáctanos" de esta página para enviarnos un mensaje directamente.`
+  },
+  {
+    keys:['personalizado','personalizar','molde','medida','medidas','especial','diseño','a la medida','cotización personalizada'],
+    ans:`**Moldes personalizados EcoSerrín:**\n\nSí fabricamos protectores completamente a la medida de tu producto. El proceso es:\n\n**1. Solicita tu cotización (gratis)**\nVe a "Productos" → "Molde personalizado" y completa el formulario con:\n• Dimensiones externas del protector (ancho × largo × alto)\n• Dimensiones del hueco interior\n• Forma del hueco: cuadrada/rectangular o circular/cilíndrica\n• Descripción del producto a proteger\n\n**2. Validación técnica (48 h)**\nNuestro equipo revisa la viabilidad técnica de las dimensiones solicitadas y te envía confirmación o alternativas.\n\n**3. Producción y entrega**\nUna vez aprobado, producimos tu lote a medida. El tiempo de producción depende del tamaño del pedido.\n\n**Casos de uso frecuentes para moldes personalizados:**\n• Botellas artesanales de formas especiales\n• Electrónicos con formas irregulares\n• Artesanías y cerámica de tamaños únicos\n• Productos cosméticos con packaging especial`
+  },
+  {
+    keys:['foda','analisis','fortaleza','debilidad','oportunidad','amenaza','swot','análisis del proyecto'],
+    ans:`**Análisis FODA del proyecto EcoSerrín:**\n\n**💪 Fortalezas:**\n• Único material de embalaje biodegradable fabricado localmente en Guanajuato\n• Muy bajo costo de materia prima (residuos industriales)\n• Alta personalización posible en medidas y formas\n• Respaldo académico del CBTA No.175 y sus asesores\n\n**🌱 Oportunidades:**\n• Demanda creciente de packaging ecológico en e-commerce\n• Marco regulatorio favorable a productos sustentables\n• Crecimiento del comercio artesanal y local en Guanajuato\n• Posibilidad de alianzas con aserraderos y carpinterías de la región\n\n**⚠️ Debilidades:**\n• Resistencia limitada a la humedad directa\n• Producción artesanal con capacidad limitada por lote\n• Pueden presentarse pequeñas irregularidades superficiales por proceso manual\n\n**🔴 Amenazas:**\n• Competencia de grandes fabricantes de unicel a bajo costo industrial\n• Desconocimiento del mercado sobre alternativas ecológicas\n• Estacionalidad de la demanda de e-commerce`
+  },
+  {
+    keys:['aserrin','aserrín','carpinteria','carpintería','aserradero','residuo','desperdicio','madera','de dónde viene'],
+    ans:`**El aserrín: de residuo a materia prima:**\n\n**¿De dónde proviene?**\nEl aserrín utilizado en EcoSerrín proviene de carpinterías y aserraderos de Apaseo el Grande y municipios vecinos de Guanajuato, que antes desechaban este material sin ningún aprovechamiento.\n\n**Proceso de selección:**\nNo todo el aserrín es útil. Se selecciona aserrín:\n• Libre de contaminantes (sin plásticos, metales ni químicos)\n• De textura uniforme (se tamiza para estandarizar el tamaño de partícula)\n• Con humedad controlada (se seca antes de mezclar)\n\n**Impacto de la reutilización:**\nLa región del Bajío genera toneladas de aserrín industrial semanalmente. EcoSerrín convierte ese residuo en un insumo con valor real, reduciendo la carga ambiental del sector maderero local.\n\n**Economía circular:** el ciclo completo ocurre dentro del mismo municipio — residuo local → producto local → venta local.`
+  },
+  {
+    keys:['fecula','fécula','maizena','maíz','aglutinante','pegar','liga','cómo se une'],
+    ans:`**La fécula de maíz como aglutinante natural:**\n\n**¿Qué hace la fécula en EcoSerrín?**\nActúa como pegamento natural: al mezclarse con agua y aplicarse calor durante el secado, las moléculas de almidón gelatinizan y crean una red que une firmemente las partículas de aserrín entre sí.\n\n**Proporción de uso:**\n• 200 g de aserrín + **300 g de fécula** + 650 ml de agua\nLa fécula representa el 50% del peso seco de la mezcla, siendo el ingrediente que determina la rigidez final del protector.\n\n**¿Por qué fécula y no un pegamento químico?**\n• Es 100% de origen vegetal y renovable\n• Biodegradable sin residuos tóxicos\n• Bajo costo y fácil acceso en cualquier tienda\n• No emite gases ni químicos durante el secado\n\n**Marca más usada:** Maicena (Maizena), disponible en cualquier supermercado de la región.`
+  },
+  {
+    keys:['secado','horno','sol','temperatura','cuánto tarda','tiempo de fabricación','proceso de secado'],
+    ans:`**Proceso de secado de EcoSerrín (detalle técnico):**\n\n**Fase 1 — Secado natural al sol (12 horas)**\nUna vez moldeada la pieza, se coloca al sol en un área ventilada. El sol evapora gradualmente el agua superficial y permite que la estructura interna comience a consolidarse sin agrietarse bruscamente.\n\n**Fase 2 — Secado en horno (2 horas a 70°C)**\nEl horno a 70°C elimina la humedad residual del interior del material, completando la gelatinización del almidón y alcanzando la rigidez óptima.\n\n**¿Por qué exactamente 70°C?**\nA temperaturas mayores el almidón puede desnaturalizarse de forma irregular, generando grietas internas. A 70°C el proceso es controlado y uniforme.\n\n**Tiempo total de producción por pieza:**\n• Mezclado y moldeado: ~20 min\n• Secado al sol: 12 h\n• Secado en horno: 2 h\n• Lijado y acabado: ~15 min\n• **Total: ~14–15 horas por lote**`
+  },
+  {
+    keys:['peso','pesa','gramos','ligero','pesado','cuánto pesa'],
+    ans:`**Peso aproximado del protector EcoSerrín:**\n\nGracias a su estructura porosa natural, EcoSerrín es notablemente ligero comparado con otros materiales de embalaje del mismo tamaño:\n\n• Chico (10×10×3 cm): aprox. 80–100 g\n• Estándar (15×15×4 cm): aprox. 180–220 g\n• Mediano (20×20×5 cm): aprox. 280–340 g\n• Grande (25×25×6 cm): aprox. 420–500 g\n\n**¿Por qué es importante el peso?**\nEn envíos de e-commerce, el peso del empaque suma al peso total del paquete. EcoSerrín es hasta un 30% más ligero que un protector de unicel del mismo volumen, lo que puede reducir el costo de envío por kilogramo.\n\n*Los pesos son aproximados y pueden variar ligeramente entre piezas por el proceso artesanal.*`
+  },
+  {
+    keys:['color','textura','apariencia','como se ve','aspecto','cafe','café','marrón','cómo luce'],
+    ans:`**Apariencia del protector EcoSerrín:**\n\n**Color:**\nCafé natural / marrón claro, propio del aserrín de madera. El tono exacto varía según el tipo de madera de la carpintería proveedora (pino más claro, encino más oscuro).\n\n**Textura:**\nRugosa y ligeramente porosa en la superficie exterior. La cavidad interior donde va el producto es más lisa gracias al moldeado y el papel encerado.\n\n**Acabado:**\nLijado en dos pasadas: lija #120 para desbaste y #320 para acabado fino. Los bordes quedan redondeados y suaves al tacto.\n\n**Irregularidades naturales:**\nAl ser fabricado a mano, cada pieza puede tener ligeras variaciones en tono, textura o bordes. Estas diferencias son parte de su **carácter artesanal** y no representan defectos de fabricación.\n\n**Huella visual:** el producto transmite naturalidad, rusticidad y compromiso ecológico — valores que pueden comunicarse positivamente en el packaging de tu marca.`
+  },
+  {
+    keys:['devolucion','devolución','cambio','garantia','garantía','no sirve','defecto','dañado','política de devolución'],
+    ans:`**Política de devoluciones y garantía EcoSerrín:**\n\n**¿Cuándo aplica una devolución?**\n✅ El producto llegó dañado o roto durante el envío\n✅ La cantidad recibida no coincide con el pedido\n✅ El modelo o tamaño recibido es diferente al solicitado\n✅ Defecto de fabricación visible (fractura interna, cavidad deformada)\n\n**Proceso para solicitar devolución:**\n1. Envía un correo a eco.novaserrin@gmail.com con asunto: "Devolución — [tu nombre]"\n2. Adjunta fotografías del producto y menciona tu número de pedido\n3. En menos de 48 horas hábiles confirmamos si procede\n4. Coordinamos recolección sin costo o enviamos piezas de reposición\n\n**Plazo:** 7 días naturales a partir de la recepción del pedido.\n\n**Nota importante:**\nPequeñas variaciones en color, textura o bordes son normales en producción artesanal y no aplican como defecto. Cada pieza es única por su naturaleza hecha a mano.`
+  },
+  {
+    keys:['pago','como pago','cómo pago','transferencia','spei','efectivo','codi','métodos de pago'],
+    ans:`**Métodos de pago aceptados:**\n\n**💳 Transferencia SPEI / bancaria**\nMétodo más utilizado. Sin comisiones adicionales. Proporcionamos la CLABE interbancaria al confirmar tu pedido.\n\n**💵 Efectivo en punto de entrega**\nDisponible para pedidos locales en Apaseo el Grande y municipios cercanos. Se paga al momento de recibir el producto.\n\n**📱 CoDi (código QR bancario)**\nPagos instantáneos sin contacto mediante la app de tu banco. Rápido y sin comisiones.\n\n**Facturación:**\nActualmente no emitimos CFDI (factura fiscal), ya que el proyecto está en etapa de desarrollo estudiantil. Podemos generar un **comprobante de pago simple** para tus registros internos.\n\n**Seguridad:**\nNo almacenamos datos bancarios. Todos los pagos son transacciones directas entre el comprador y el equipo EcoSerrín con total transparencia.`
+  },
+  {
+    keys:['visitar','visita','taller','instalaciones','conocer','ver el proceso','tour','cómo visitar'],
+    ans:`**¿Puedes visitar el taller EcoSerrín?**\n\n¡Sí! Con **cita previa** puedes visitar las instalaciones del CBTA No.175 en Apaseo el Grande, Guanajuato, para ver el proceso de elaboración en persona.\n\n**¿Qué puedes ver en la visita?**\n• El área de mezclado y moldeado\n• Los moldes actuales disponibles\n• El proceso de secado y acabado\n• Muestras de los diferentes tamaños de protector\n• Al equipo trabajando (en horario escolar)\n\n**¿Cómo agendar?**\nEscríbenos a eco.novaserrin@gmail.com con asunto "Visita al taller" indicando:\n• Tu nombre\n• Fecha y hora preferida\n• Número de personas\n• Motivo de la visita\n\nRespondemos en menos de 24 horas para confirmar disponibilidad.`
+  },
+  {
+    keys:['novedades','nuevo','nueva','lanzamiento','2026','molde adaptable','esquinero','cilindrico','cilíndrico','próximos productos'],
+    ans:`**Novedades EcoSerrín 2026 — Línea de Moldes Adaptables:**\n\n**📐 Esquineros Modulares** *(Próximamente)*\nProtectores diseñados específicamente para las esquinas de cajas de envío. Adaptables a diferentes calibres de cartón. Ideales para e-commerce con productos voluminosos.\n\n**🫙 Protectores Cilíndricos** *(En desarrollo)*\nMoldes con cavidad circular para botellas artesanales, frascos de vidrio y productos de formas redondeadas. Disponibles en diámetros desde 4 cm hasta 12 cm.\n\n**💻 Protector para Electrónicos** *(En pruebas)*\nCavidades optimizadas para tabletas, teléfonos y componentes electrónicos sensibles. Con mayor densidad de material para mejor absorción de impactos.\n\n**¿Cómo enterarte primero?**\nÚnete a la **Membresía EcoSerrín** para recibir acceso anticipado y notificaciones antes de que estén disponibles al público general.`
+  },
+  {
+    keys:['gracias','muchas gracias','thank you','perfecto','excelente','genial','muy bien'],
+    ans:`¡Con mucho gusto! 😊 Fue un placer ayudarte.\n\n**¿Qué puedes hacer ahora?**\n• 🛒 Hacer un pedido desde la sección "Productos"\n• 📐 Solicitar un molde personalizado\n• 🌿 Unirte a la Membresía EcoSerrín\n• 📧 Escribirnos a eco.novaserrin@gmail.com\n\n¡Apoya lo local y lo ecológico! Cada pieza de EcoSerrín que adquieres ayuda a un equipo de estudiantes del CBTA No.175 a demostrar que la sustentabilidad es posible desde el aula. 🌱`
+  },
+  {
+    keys:['adios','adiós','bye','hasta luego','chao','nos vemos','hasta pronto'],
+    ans:`¡Hasta luego! 👋\n\nFue un gusto atenderte. Si en algún momento tienes más preguntas sobre EcoSerrín, no dudes en regresar.\n\n**Recuerda:**\n📧 eco.novaserrin@gmail.com\n📍 CBTA No.175, Apaseo el Grande, Guanajuato\n\n¡Que tengas un excelente día! 🌿`
+  },
+  {
+    keys:['hola','buenas','saludos','hey','buen dia','buen día','buenos dias','buenos días','buenas tardes','buenas noches','hi','hello'],
+    ans:`¡Hola! 👋 Bienvenido/a al asistente de **EcoSerrín**.\n\nSoy tu guía para todo lo relacionado con nuestro protector de embalaje ecológico. Puedo ayudarte con:\n\n• Información del producto (materiales, medidas, precios)\n• Proceso de fabricación\n• Cómo hacer un pedido o cotización\n• Membresía y beneficios\n• Datos del proyecto y el equipo\n• Preguntas generales (también consulto con IA si es necesario)\n\n¿En qué te puedo ayudar hoy?`
+  }
+];
+const SUGGESTIONS = [
+  '¿Qué es EcoSerrín?','¿Cuánto cuesta?','Medidas del protector',
+  '¿Es biodegradable?','¿Cómo se fabrica?','Hacer un pedido'
+];
+
+let chatOpen = false;
+let bubbleHidden = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chat-window');
+  const bubble = document.getElementById('chat-bubble');
+  const fab = document.getElementById('chat-fab');
+  if (chatOpen) {
+    bubble.style.display = 'none';
+    bubbleHidden = true;
+    win.style.display = 'flex';
+    fab.style.background = 'linear-gradient(135deg,#1a3d1f,#2d6a2f)';
+    document.getElementById('chat-fab-icon').innerHTML = '<span style="font-size:1.3rem;color:#fff;font-weight:300;line-height:1;">✕</span>';
+    requestAnimationFrame(() => {
+      win.style.opacity = '1';
+      win.style.transform = 'translateY(0)';
+    });
+    if (document.getElementById('chat-messages').children.length === 0) initChat();
+    setTimeout(() => document.getElementById('chat-input').focus(), 350);
+  } else {
+    win.style.opacity = '0';
+    win.style.transform = 'translateY(16px)';
+    fab.style.background = 'linear-gradient(135deg,#2d6a2f,#8bc34a)';
+    document.getElementById('chat-fab-icon').innerHTML = '<img src="imagenes/img14.png" alt="EcoSerrín logo" style="width:40px;height:45px;object-fit:cover;border-radius:0px;">';
+    setTimeout(() => { win.style.display = 'none'; }, 300);
+  }
+}
+
+function initChat() {
+  addBotMessage(`¡Hola! 👋 Soy el asistente de **EcoSerrín**.\n\nPuedo responder preguntas sobre el producto, y si no tengo la respuesta guardada, la busco con IA. ¿En qué te ayudo?`);
+  showSuggestions(SUGGESTIONS);
+}
+
+function addBotMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  const wrap = document.createElement('div');
+  wrap.className = 'chat-msg bot';
+  wrap.innerHTML = `<div class="chat-avatar">
+            <img src="imagenes/img14.png" alt="EcoSerrín logo" style="width: 18px; height: 18px; object-fit:cover; border-radius:50%;">
+    </div><div class="chat-bubble-msg">${formatMsg(text)}</div>`;
+  msgs.appendChild(wrap);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMessage(text) {
+  const msgs = document.getElementById('chat-messages');
+  document.getElementById('chat-suggestions').innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'chat-msg user';
+  wrap.innerHTML = `<div class="chat-avatar">👤</div><div class="chat-bubble-msg">${escHtml(text)}</div>`;
+  msgs.appendChild(wrap);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const el = document.createElement('div');
+  el.className = 'chat-msg bot'; el.id = 'chat-typing-indicator';
+  el.innerHTML = `<div class="chat-avatar">
+            <img src="imagenes/img14.png" alt="EcoSerrín logo" style="width: 18px; height: 18px; object-fit:cover; border-radius:50%;">
+        </div><div class="chat-bubble-msg chat-typing"><span></span><span></span><span></span></div>`;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('chat-typing-indicator');
+  if (el) el.remove();
+}
+
+function showSuggestions(list) {
+  const container = document.getElementById('chat-suggestions');
+  container.innerHTML = '';
+  list.slice(0,4).forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'chat-sugg-btn';
+    btn.textContent = s;
+    btn.onclick = () => processQuery(s);
+    container.appendChild(btn);
+  });
+}
+
+function formatMsg(text) {
+  let h = escHtml(text);
+  // Bold
+  h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Table rows: | col | col |
+  h = h.replace(/^\|(.+)\|$/gm, (_, row) => {
+    const sep = row.replace(/\s*-+\s*/g, '').replace(/\|/g, '').trim();
+    if (!sep) return ''; // separator row
+    const cells = row.split('|').map(c => `<td style="padding:3px 8px;border:1px solid #d0e8d2;font-size:0.78rem;">${c.trim()}</td>`).join('');
+    return `<tr>${cells}</tr>`;
+  });
+  h = h.replace(/(<tr>[\s\S]*?<\/tr>)+/g, m => `<table style="border-collapse:collapse;width:100%;margin:6px 0;">${m}</table>`);
+  // Bullet points
+  h = h.replace(/^[•·]\s+(.+)$/gm, '<li style="margin-left:1rem;list-style:disc;font-size:0.83rem;">$1</li>');
+  h = h.replace(/(<li[\s\S]*?<\/li>)+/g, m => `<ul style="margin:4px 0;padding-left:0.5rem;">${m}</ul>`);
+  // Colapsar múltiples saltos de línea seguidos en uno solo
+  h = h.replace(/\n{2,}/g, '\n');
+  // Quitar saltos de línea adyacentes a listas y tablas
+  h = h.replace(/\n(<ul|<\/ul>|<table|<\/table>)/g, '$1');
+  h = h.replace(/(<\/ul>|<\/table>)\n/g, '$1');
+  // Line breaks
+  h = h.replace(/\n/g, '<br>');
+  return h;
+}
+
+function escHtml(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function normalize(s) {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+}
+
+function findAnswer(query) {
+  const q = normalize(query);
+  let best = null, bestScore = 0;
+  KB.forEach(entry => {
+    let score = 0;
+    entry.keys.forEach(k => {
+      if (q.includes(normalize(k))) score += k.split(' ').length;
+    });
+    if (score > bestScore) { bestScore = score; best = entry; }
+  });
+  return bestScore > 0 ? best.ans : null;
+}
+
+async function askClaude(question) {
+  const systemPrompt = `Eres el asistente virtual de EcoSerrín, un proyecto estudiantil del CBTA No.175 en Apaseo el Grande, Guanajuato, México. El producto es un protector de embalaje biodegradable hecho de aserrín industrial reciclado y fécula de maíz.
+
+Datos clave del proyecto:
+- Precio estándar: $60 MXN (15x15x4 cm)
+- Materiales: 200g aserrín + 300g fécula de maíz + 650ml agua
+- Equipo: Campos Jiménez Andrés, Díaz Sarabia Edgar, Hernández Carreño Nataly, Hernández Lara Lisset, Ochoa Piña Ricardo
+- Asesores: Dr. Jaime Regalado Gallegos, Ing. Luis Ramos Arredondo, Dr. Alejandro Alavés Ramírez
+- Correo: eco.novaserrin@gmail.com
+- CBTA No.175: Centro de Bachillerato Tecnológico Agropecuario, parte de la DGETA, Apaseo el Grande, Gto.
+
+Responde siempre en español, de forma amable y concisa (máximo 5-6 líneas). Usa emojis con moderación. Si te preguntan datos específicos del CBTA que no conoces con exactitud (como el año de fundación), responde con lo que sabes de manera general e indica que no tienes el dato exacto. Si la pregunta no tiene relación directa con EcoSerrín, respóndela de forma útil igual.`;
+
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: question }]
+    })
+  });
+  const data = await response.json();
+  return data.content?.map(b => b.text || '').join('') || null;
+}
+
+async function processQuery(text) {
+  addUserMessage(text);
+  document.getElementById('chat-input').value = '';
+  showTyping();
+
+  // 1. Buscar en base de conocimiento local
+  const local = findAnswer(text);
+  if (local) {
+    setTimeout(() => {
+      hideTyping();
+      addBotMessage(local);
+      const q = normalize(text);
+      let followUp = ['¿Cuánto cuesta?','Medidas del protector','¿Cómo se fabrica?','Contacto'];
+      if (q.includes('precio') || q.includes('costo')) followUp = ['Hacer un pedido','Medidas del protector','Molde personalizado','Membresía'];
+      if (q.includes('proceso') || q.includes('fabri')) followUp = ['Materiales usados','¿Es biodegradable?','Resistencia','¿Cuánto cuesta?'];
+      if (q.includes('cbta') || q.includes('escuela')) followUp = ['¿Quiénes lo crearon?','Asesor del proyecto','Apaseo el Grande','Historia del proyecto'];
+      showSuggestions(followUp);
+    }, 700);
+    return;
+  }
+
+  // 2. Fallback: Claude API para preguntas sin respuesta local
+  try {
+    const aiAnswer = await askClaude(text);
+    hideTyping();
+    if (aiAnswer) {
+      addBotMessage(aiAnswer);
+    } else {
+      addBotMessage(`No encontré información sobre eso. 🤔\n\nEscríbenos a **eco.novaserrin@gmail.com** y te ayudamos con gusto.`);
+    }
+  } catch(e) {
+    hideTyping();
+    addBotMessage(`No pude obtener una respuesta en este momento. 🤔\n\nPuedes escribirnos directamente a **eco.novaserrin@gmail.com**.`);
+  }
+  showSuggestions(['¿Qué es EcoSerrín?','¿Cuánto cuesta?','¿Cómo se fabrica?','Contacto']);
+}
+
+function sendChat() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  processQuery(text);
+}
+
+setTimeout(() => {
+  const b = document.getElementById('chat-bubble');
+  if (b && !bubbleHidden) {
+    b.style.transition = 'opacity 0.5s';
+    b.style.opacity = '0';
+    setTimeout(() => { if(!bubbleHidden) b.style.display='none'; }, 500);
+  }
+}, 6000);
+</script>
+
+</body>
+</html>
